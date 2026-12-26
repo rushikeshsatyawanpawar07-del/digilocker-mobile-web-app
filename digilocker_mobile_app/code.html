@@ -147,8 +147,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DigiLocker">
   <link rel="manifest" href="../manifest.json">
-  <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <link rel="icon" type="image/png" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
@@ -168,21 +169,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
        ========================================================= */
 
     function DigiLockerLogo({ className = "w-16 h-16", variant = "white" }) {
-      const fillPrimary = variant === "white" ? "#FFFFFF" : "#5F259F";
-      const fillAccent = variant === "white" ? "#5F259F" : "#FFFFFF";
-      return (
-        <svg viewBox="0 0 80 80" className={className} fill="none" aria-hidden="true">
-          <path
-            d="M58.5 34.5C57.1 24.4 48.5 16.5 38 16.5C29.4 16.5 22 21.8 18.9 29.4C11.6 30.5 6 36.8 6 44.5C6 53 12.9 60 21.5 60H57.5C65 60 71 53.9 71 46.5C71 39.8 65.5 34.7 58.5 34.5Z"
-            fill={fillPrimary}
-          />
-          <rect x="27" y="29" width="22" height="24" rx="3" fill={fillAccent} />
-          <path d="M42 29L49 36H43.5C42.7 36 42 35.3 42 34.5V29Z" fill={fillPrimary} opacity="0.35" />
-          <rect x="31" y="39" width="14" height="2.2" rx="1.1" fill={fillPrimary} />
-          <rect x="31" y="44" width="10" height="2.2" rx="1.1" fill={fillPrimary} />
-          <circle cx="34.5" cy="34.5" r="2.2" fill={fillPrimary} />
-        </svg>
+      const img = (
+        <img
+          src="../logo.png"
+          alt="DigiLocker"
+          aria-hidden="true"
+          className="w-full h-full object-contain"
+        />
       );
+      if (variant === "white") {
+        return (
+          <span className={`${className} shrink-0 rounded-full bg-white flex items-center justify-center p-1.5 shadow-sm`}>
+            {img}
+          </span>
+        );
+      }
+      return <span className={`${className} shrink-0 flex items-center justify-center`}>{img}</span>;
     }
 
     function GovEmblem({ className = "w-7 h-7", color = "#FFFFFF", showMotto = false }) {

@@ -1,10 +1,13 @@
 /* DigiLocker service worker — offline caching */
-const CACHE = "digilocker-v1";
+const CACHE = "digilocker-v2";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./logo.png",
+  "./favicon.ico",
+  "./apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
