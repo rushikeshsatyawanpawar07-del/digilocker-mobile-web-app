@@ -1,0 +1,32 @@
+{
+  "name": "DigiLocker",
+  "short_name": "DigiLocker",
+  "description": "DigiLocker mobile web app - digital document wallet",
+  "id": "digilocker-mobile-web-app",
+  "start_url": "./digilocker_mobile_app/code.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5F259F",
+  "theme_color": "#5F259F",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
