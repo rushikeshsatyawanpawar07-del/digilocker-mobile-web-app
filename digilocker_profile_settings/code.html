@@ -1,0 +1,856 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DigiLocker — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5F259F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#470085',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#7841B9',
+        'on-primary-light': '#FFFFFF',
+        'lavender-tint': '#F2ECFA',
+        'on-lavender-tint': '#1E1A22',
+        'lavender-track': '#9E77D0',
+        'umang': '#C94400',
+        'on-umang': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1A22',
+        'surface-muted': '#F4F5F8',
+        'on-surface-muted': '#1E1A22',
+        'surface-subtle': '#F9FAFC',
+        'on-surface-variant': '#5C5B66',
+        'outline': '#E2E4EA',
+        'outline-subtle': '#EEEFF3',
+        'nav-inactive': '#6E707A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'warning': '#B06000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'nav-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'splash-exit': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'splash-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'splash-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8E0EB;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .header-gradient {
+      background: linear-gradient(180deg, #5F259F 0%, #4E188C 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(30, 26, 34, 0.06);
+    }
+    .nav-shadow {
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function DigiLockerLogo({ className = "w-7 h-7" }) {
+      return (
+        <svg viewBox="0 0 80 80" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M58.5 34.5C57.1 24.4 48.5 16.5 38 16.5C29.4 16.5 22 21.8 18.9 29.4C11.6 30.5 6 36.8 6 44.5C6 53 12.9 60 21.5 60H57.5C65 60 71 53.9 71 46.5C71 39.8 65.5 34.7 58.5 34.5Z"
+            fill="#FFFFFF"
+          />
+          <rect x="27" y="29" width="22" height="24" rx="3" fill="#5F259F" />
+          <rect x="31" y="39" width="14" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <rect x="31" y="44" width="10" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <circle cx="34.5" cy="34.5" r="2.2" fill="#FFFFFF" />
+        </svg>
+      );
+    }
+
+    function UserAvatar({ className = "w-16 h-16" }) {
+      return (
+        <div className={`${className} rounded-full bg-surface p-0.5 shadow-sm overflow-hidden flex items-center justify-center shrink-0`}>
+          <svg viewBox="0 0 64 64" className="w-full h-full rounded-full" fill="none" aria-label="Rushikesh Satyawan Pawar">
+            <rect width="64" height="64" fill="#E8DDF7" />
+            <circle cx="32" cy="24" r="11" fill="#6B4C9A" />
+            <path d="M12 56C12 44.5 21 38 32 38C43 38 52 44.5 52 56" fill="#5F259F" />
+            <circle cx="32" cy="24" r="9" fill="#D9A78B" />
+            <path d="M23 22C23 16.5 27 13 32 13C37 13 41 16.5 41 22C41 19.5 38 17.5 32 17.5C26 17.5 23 19.5 23 22Z" fill="#2A1D2E" />
+          </svg>
+        </div>
+      );
+    }
+
+    function BottomNav({ activeTab = "menu", onSelectTab }) {
+      const navItems = [
+        { id: "home", label: "Home", icon: "cloud_done" },
+        { id: "search", label: "Search", icon: "search" },
+        { id: "issued", label: "Issued", icon: "workspace_premium" },
+        { id: "menu", label: "Menu", icon: "person" },
+      ];
+
+      return (
+        <nav
+          aria-label="Primary Navigation"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-subtle nav-shadow z-40 px-gutter-sm py-gutter-sm flex items-center justify-between"
+        >
+          <div className="flex flex-1 items-center justify-around">
+            {navItems.map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1 rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
+                    isActive ? "text-primary" : "text-nav-inactive hover:text-on-surface"
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-headline-lg"
+                    style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  <span
+                    className={`font-label text-label-sm ${isActive ? "text-primary" : "text-nav-inactive"}`}
+                    data-design-text-token="label-sm"
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectTab("umang")}
+            className="ml-gutter-xs rounded-DEFAULT bg-umang text-on-umang px-gutter-md py-gutter-sm font-label text-label-sm shrink-0 transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95"
+          >
+            <span data-design-text-token="label-sm">UMANG</span>
+          </button>
+        </nav>
+      );
+    }
+
+    function ToggleSwitch({ checked, onChange, label }) {
+      return (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={checked}
+          aria-label={label}
+          onClick={onChange}
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+            checked ? "bg-primary" : "bg-outline"
+          }`}
+        >
+          <span
+            className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow transition-transform duration-state-change ease-state-change ${
+              checked ? "translate-x-5" : "translate-x-0"
+            }`}
+          />
+        </button>
+      );
+    }
+
+    const DL_STORAGE_KEY = "digilocker_dl_data_v1";
+
+    const DEFAULT_DL_DATA = {
+      name: "NEERAJ RAHUL PURANIK",
+      licenseNo: "MH12 20260076025",
+      authorization: "MCWG",
+      dateOfIssue: "2026-10-13",
+      dob: "2008-07-05",
+      swd: "RAHUL PURANIK",
+      bloodGroup: "Unknown",
+      dateOfExpiry: "2048-07-04",
+      permanentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      presentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      photoDataUrl: "",
+    };
+
+    function loadDlData() {
+      try {
+        const raw = window.localStorage.getItem(DL_STORAGE_KEY);
+        if (raw) {
+          return { ...DEFAULT_DL_DATA, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return DEFAULT_DL_DATA;
+    }
+
+    function saveDlData(data) {
+      try {
+        window.localStorage.setItem(DL_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function DlHolderPhoto({ photoDataUrl, className = "w-16 h-20" }) {
+      if (photoDataUrl) {
+        return (
+          <img
+            src={photoDataUrl}
+            alt="License Holder"
+            className={`${className} object-cover rounded-sm border border-outline-subtle`}
+          />
+        );
+      }
+      return (
+        <div className={`${className} bg-surface-muted border border-outline-subtle rounded-sm overflow-hidden flex items-center justify-center`}>
+          <svg viewBox="0 0 80 96" className="w-full h-full" fill="none" aria-label="License Holder Portrait">
+            <rect width="80" height="96" fill="#D8DCE3" />
+            <circle cx="40" cy="36" r="16" fill="#C69578" />
+            <path d="M24 34C24 22 30 16 40 16C50 16 56 22 56 34C54 27 48 24 40 24C32 24 26 27 24 34Z" fill="#231F20" />
+            <path d="M14 96C14 74 25 64 40 64C55 64 66 74 66 96" fill="#4B5563" />
+            <path d="M28 66L40 78L52 66" fill="#9CA3AF" />
+          </svg>
+        </div>
+      );
+    }
+
+    function DrivingLicenseEditorModal({ dlData, onSave, onClose }) {
+      const [form, setForm] = useState({ ...dlData });
+
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setForm((prev) => ({ ...prev, photoDataUrl: String(reader.result || "") }));
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const fields = [
+        { key: "name", label: "Name" },
+        { key: "licenseNo", label: "License No." },
+        { key: "authorization", label: "Authorization to Drive" },
+        { key: "dateOfIssue", label: "Date of Issue" },
+        { key: "dob", label: "Date of Birth (DOB)" },
+        { key: "swd", label: "S/W/D" },
+        { key: "bloodGroup", label: "Blood Group" },
+        { key: "dateOfExpiry", label: "Date of Expiry" },
+      ];
+
+      return (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/50"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-lg shadow-xl max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-gutter-md">
+              <h3 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Edit Driving License Details
+              </h3>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close editor"
+                className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface"
+              >
+                <span className="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-gutter-md mb-gutter-md p-gutter-sm rounded-md bg-surface-muted">
+              <DlHolderPhoto photoDataUrl={form.photoDataUrl} className="w-16 h-20 shrink-0" />
+              <div className="flex-1">
+                <p className="font-label text-label-sm text-on-surface mb-1" data-design-text-token="label-sm">
+                  License Holder Photo
+                </p>
+                <label className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-gutter-md py-1 font-label text-label-sm cursor-pointer hover:bg-primary-deep">
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Change Photo</span>
+                  <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div className="space-y-gutter-sm">
+              {fields.map((f) => (
+                <div key={f.key}>
+                  <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                    {f.label}
+                  </label>
+                  <input
+                    type="text"
+                    value={form[f.key]}
+                    onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              ))}
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Permanent Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.permanentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, permanentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Present Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.presentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, presentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div className="mt-gutter-lg pt-gutter-sm space-y-gutter-sm">
+              <button
+                type="button"
+                onClick={() => setForm({ ...DEFAULT_DL_DATA })}
+                className="w-full rounded-full border border-outline bg-surface text-on-surface-variant py-gutter-xs font-label text-label-sm hover:bg-lavender-tint hover:text-primary transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-sm">Reset to Default</span>
+              </button>
+              <div className="flex items-center gap-gutter-md">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 rounded-full bg-surface-muted text-on-surface py-gutter-sm font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSave(form)}
+                  className="flex-1 rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                >
+                  <span data-design-text-token="label-lg">Save Changes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function ProfileMenuScreen() {
+      const [twoFactorEnabled, setTwoFactorEnabled] = useState(true);
+      const [biometricEnabled, setBiometricEnabled] = useState(true);
+      const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+      const [loggedOut, setLoggedOut] = useState(false);
+      const [modalMessage, setModalMessage] = useState(null);
+      const [dlData, setDlData] = useState(() => loadDlData());
+      const [showDlEditor, setShowDlEditor] = useState(false);
+
+      if (loggedOut) {
+        return (
+          <div className="min-h-screen w-full flex justify-center bg-surface-muted">
+            <div className="w-full max-w-[430px] min-h-screen bg-surface flex flex-col items-center justify-center px-gutter-xl text-center shadow-lg">
+              <div className="w-16 h-16 rounded-full bg-lavender-tint flex items-center justify-center mb-gutter-lg">
+                <span className="material-symbols-outlined text-display-lg-mobile text-primary">logout</span>
+              </div>
+              <h1 className="font-headline text-headline-lg text-on-surface mb-gutter-xs" data-design-text-token="headline-lg">
+                Signed Out of DigiLocker
+              </h1>
+              <p className="font-body text-body-md text-on-surface-variant mb-gutter-xl" data-design-text-token="body-md">
+                Your session has been securely closed. Sign back in anytime with your Aadhaar or mobile number.
+              </p>
+              <button
+                type="button"
+                onClick={() => setLoggedOut(false)}
+                className="w-full rounded-full bg-primary text-on-primary py-gutter-md font-label text-label-lg hover:bg-primary-deep transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-lg">Sign In Again</span>
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      const profileDetails = [
+        { label: "Date of Birth", value: "14 Aug 1998", icon: "cake" },
+        { label: "Gender", value: "Male", icon: "person_outline" },
+        { label: "Aadhaar Number", value: "XXXX-XXXX-4821", icon: "badge", mono: true },
+        { label: "Mobile Number", value: "+91 98XXX XX412", icon: "phone_android", mono: true },
+        { label: "Email Address", value: "rushikesh.pawar@example.in", icon: "mail" },
+      ];
+
+      return (
+        <div className="min-h-screen w-full flex justify-center bg-surface-muted">
+          <div className="w-full max-w-[430px] min-h-screen bg-surface-subtle relative shadow-lg overflow-x-hidden">
+            <main className="pb-24">
+              {/* Top Purple Profile Header */}
+              <div className="header-gradient rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-xl text-on-primary">
+                <header className="flex items-center justify-between mb-gutter-lg">
+                  <div className="flex items-center gap-gutter-sm">
+                    <DigiLockerLogo className="w-7 h-7" />
+                    <h1 className="font-headline text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+                      Profile & Settings
+                    </h1>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-surface/15 px-gutter-sm py-1 font-label text-label-sm text-on-primary">
+                    <span className="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm">KYC Verified</span>
+                  </span>
+                </header>
+
+                <div className="flex items-center gap-gutter-md">
+                  <UserAvatar className="w-16 h-16" />
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-headline text-headline-md text-on-primary leading-snug" data-design-text-token="headline-md">
+                      Rushikesh Satyawan Pawar
+                    </h2>
+                    <p className="font-body text-body-sm text-on-primary/85 mt-0.5" data-design-text-token="body-sm">
+                      DigiLocker ID: rushikesh.pawar@digilocker
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Citizen Details Card */}
+              <section className="px-page-margin pt-gutter-lg">
+                <div className="flex items-center justify-between mb-gutter-sm">
+                  <h3 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                    Profile Details
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalMessage({
+                        title: "Sync with UIDAI",
+                        body: "Your profile details are synced directly with your Aadhaar record. Re-sync to refresh demographic information.",
+                      })
+                    }
+                    className="font-label text-label-sm text-primary hover:underline"
+                  >
+                    <span data-design-text-token="label-sm">Refresh KYC</span>
+                  </button>
+                </div>
+
+                <article
+                  data-component-id="card-elevated"
+                  data-component-type="card"
+                  data-component-variant="elevated"
+                  className="rounded-lg bg-surface text-on-surface p-gutter-lg card-shadow border border-outline-subtle divide-y divide-outline-subtle"
+                >
+                  {profileDetails.map((row) => (
+                    <div key={row.label} className="flex items-center justify-between py-gutter-sm first:pt-0 last:pb-0 gap-gutter-md">
+                      <div className="flex items-center gap-gutter-sm text-on-surface-variant">
+                        <span className="material-symbols-outlined text-title-md text-primary" aria-hidden="true">
+                          {row.icon}
+                        </span>
+                        <span className="font-body text-body-sm" data-design-text-token="body-sm">
+                          {row.label}
+                        </span>
+                      </div>
+                      <span
+                        className={`${
+                          row.mono ? "font-mono text-mono-md tabular-nums" : "font-label text-label-lg"
+                        } text-on-surface text-right`}
+                        data-design-text-token={row.mono ? "mono-md" : "label-lg"}
+                      >
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </article>
+              </section>
+
+              {/* Security & App Settings */}
+              <section className="px-page-margin pt-section">
+                <h3 className="font-headline text-title-md text-on-surface mb-gutter-sm" data-design-text-token="title-md">
+                  Account & Security Settings
+                </h3>
+
+                <div className="rounded-lg bg-surface card-shadow border border-outline-subtle divide-y divide-outline-subtle overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setShowDlEditor(true)}
+                    className="w-full px-gutter-lg py-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors duration-state-change"
+                  >
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">directions_car</span>
+                      <div>
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          Edit Driving License Details
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          Update name, license no., photo, dates & address
+                        </p>
+                      </div>
+                    </div>
+                    <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalMessage({
+                        title: "Change Security PIN",
+                        body: "Enter your current 6-digit DigiLocker PIN to set a new PIN for quick sign-in.",
+                      })
+                    }
+                    className="w-full px-gutter-lg py-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors duration-state-change"
+                  >
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">pin</span>
+                      <div>
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          DigiLocker Security PIN
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          Update your 6-digit access PIN
+                        </p>
+                      </div>
+                    </div>
+                    <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                  </button>
+
+                  <div className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">verified_user</span>
+                      <div>
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          Two-Factor Authentication
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          OTP verification on new sign-ins
+                        </p>
+                      </div>
+                    </div>
+                    <ToggleSwitch
+                      checked={twoFactorEnabled}
+                      onChange={() => setTwoFactorEnabled(!twoFactorEnabled)}
+                      label="Toggle Two-Factor Authentication"
+                    />
+                  </div>
+
+                  <div className="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">fingerprint</span>
+                      <div>
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          Biometric App Lock
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          Unlock with device fingerprint or face
+                        </p>
+                      </div>
+                    </div>
+                    <ToggleSwitch
+                      checked={biometricEnabled}
+                      onChange={() => setBiometricEnabled(!biometricEnabled)}
+                      label="Toggle Biometric App Lock"
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalMessage({
+                        title: "App Language",
+                        body: "DigiLocker supports English, Hindi, Marathi, Tamil, Telugu, Bengali, and 8 other Indian languages.",
+                      })
+                    }
+                    className="w-full px-gutter-lg py-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors duration-state-change"
+                  >
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">translate</span>
+                      <div>
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          App Language
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          English
+                        </p>
+                      </div>
+                    </div>
+                    <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                  </button>
+                </div>
+              </section>
+
+              {/* Privacy & Support */}
+              <section className="px-page-margin pt-section">
+                <h3 className="font-headline text-title-md text-on-surface mb-gutter-sm" data-design-text-token="title-md">
+                  Privacy & Support
+                </h3>
+
+                <div className="rounded-lg bg-surface card-shadow border border-outline-subtle divide-y divide-outline-subtle overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalMessage({
+                        title: "My Consent & Nominee",
+                        body: "Review third-party document sharing consents and manage your designated DigiLocker nominee.",
+                      })
+                    }
+                    className="w-full px-gutter-lg py-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors duration-state-change"
+                  >
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">shield_person</span>
+                      <span className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                        My Consent & Nominee
+                      </span>
+                    </div>
+                    <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setModalMessage({
+                        title: "Help & Support",
+                        body: "Need help fetching a document? Contact DigiLocker Citizen Support or view FAQs.",
+                      })
+                    }
+                    className="w-full px-gutter-lg py-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors duration-state-change"
+                  >
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">help_outline</span>
+                      <span className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                        Help & Support
+                      </span>
+                    </div>
+                    <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                  </button>
+
+                  <div className="px-gutter-lg py-gutter-md flex items-center justify-between">
+                    <div className="flex items-center gap-gutter-md">
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">info</span>
+                      <span className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                        About DigiLocker
+                      </span>
+                    </div>
+                    <span className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      Version 5.4.2
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              {/* Logout Button */}
+              <section className="px-page-margin pt-section pb-gutter-lg">
+                <button
+                  type="button"
+                  onClick={() => setShowLogoutConfirm(true)}
+                  className="w-full rounded-lg bg-surface border border-error/30 py-gutter-md px-gutter-lg flex items-center justify-center gap-gutter-sm text-error card-shadow hover:bg-error/5 active:scale-[0.99] transition-all duration-state-change"
+                >
+                  <span className="material-symbols-outlined text-headline-md" aria-hidden="true">logout</span>
+                  <span className="font-label text-label-lg" data-design-text-token="label-lg">
+                    Logout
+                  </span>
+                </button>
+              </section>
+            </main>
+
+            <BottomNav
+              activeTab="menu"
+              onSelectTab={(tab) => {
+                if (tab === "home" || tab === "issued") {
+                  window.location.href = "../digilocker_mobile_app/code.html";
+                } else if (tab === "search") {
+                  window.location.href = "../digilocker_search_documents/code.html";
+                } else if (tab !== "menu") {
+                  setModalMessage({
+                    title: `${tab.charAt(0).toUpperCase() + tab.slice(1)} Tab`,
+                    body: `Switch to the ${tab} view in the main DigiLocker Mobile App screen.`,
+                  });
+                }
+              }}
+            />
+
+            {/* Logout Confirmation Modal */}
+            {showLogoutConfirm && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 px-gutter-xl"
+                onClick={() => setShowLogoutConfirm(false)}
+              >
+                <div
+                  className="w-full max-w-sm rounded-lg bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <h4 className="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">
+                    Log out of DigiLocker?
+                  </h4>
+                  <p className="font-body text-body-md text-on-surface-variant mb-gutter-xl" data-design-text-token="body-md">
+                    Your issued documents remain safely stored in your account. You will need to verify again to sign back in.
+                  </p>
+                  <div className="flex items-center gap-gutter-md">
+                    <button
+                      type="button"
+                      onClick={() => setShowLogoutConfirm(false)}
+                      className="flex-1 rounded-full bg-surface-muted text-on-surface py-gutter-sm font-label text-label-lg hover:bg-lavender-tint"
+                    >
+                      <span data-design-text-token="label-lg">Cancel</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowLogoutConfirm(false);
+                        setLoggedOut(true);
+                      }}
+                      className="flex-1 rounded-full bg-error text-on-error py-gutter-sm font-label text-label-lg hover:opacity-95"
+                    >
+                      <span data-design-text-token="label-lg">Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Info Sheet Modal */}
+            {modalMessage && (
+              <div
+                className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+                onClick={() => setModalMessage(null)}
+              >
+                <div
+                  className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-start justify-between gap-gutter-md mb-gutter-sm">
+                    <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      {modalMessage.title}
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => setModalMessage(null)}
+                      aria-label="Close dialog"
+                      className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                    >
+                      <span className="material-symbols-outlined text-title-md">close</span>
+                    </button>
+                  </div>
+                  <p className="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+                    {modalMessage.body}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setModalMessage(null)}
+                    className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                  >
+                    <span data-design-text-token="label-lg">Done</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Driving License Editor Modal */}
+            {showDlEditor && (
+              <DrivingLicenseEditorModal
+                dlData={dlData}
+                onClose={() => setShowDlEditor(false)}
+                onSave={(updated) => {
+                  setDlData(updated);
+                  saveDlData(updated);
+                  setShowDlEditor(false);
+                  setModalMessage({
+                    title: "Driving License Updated",
+                    body: "Your Driving License details and photo have been saved.",
+                  });
+                }}
+              />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<ProfileMenuScreen />);
+  </script>
+
+
+</body></html>

@@ -1,0 +1,2257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DigiLocker — Document Wallet to Empower Citizens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5F259F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#470085',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#7841B9',
+        'on-primary-light': '#FFFFFF',
+        'lavender-tint': '#F2ECFA',
+        'on-lavender-tint': '#1E1A22',
+        'lavender-track': '#9E77D0',
+        'umang': '#C94400',
+        'on-umang': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1A22',
+        'surface-muted': '#F4F5F8',
+        'on-surface-muted': '#1E1A22',
+        'surface-subtle': '#F9FAFC',
+        'on-surface-variant': '#5C5B66',
+        'outline': '#E2E4EA',
+        'outline-subtle': '#EEEFF3',
+        'nav-inactive': '#6E707A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'warning': '#B06000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'nav-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'splash-exit': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'splash-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'splash-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8E0EB;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .splash-gradient {
+      background: linear-gradient(180deg, #7841B9 0%, #5F259F 52%, #470085 100%);
+    }
+    .header-gradient {
+      background: linear-gradient(180deg, #5F259F 0%, #4E188C 100%);
+    }
+    .aadhaar-shadow {
+      box-shadow: 0 4px 14px rgba(30, 26, 34, 0.08);
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(30, 26, 34, 0.06);
+    }
+    .nav-shadow {
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
+    @keyframes splashProgress {
+      0% { width: 8%; }
+      60% { width: 72%; }
+      100% { width: 100%; }
+    }
+    .animate-splash-bar {
+      animation: splashProgress 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel" data-stitch-original-script="39929510ac4e5bec===../../uploads/whatsapp-image-2026-12-26-at-1-28-19-am-a5fb7d.jpg|||39929510ac4e5bec===../../uploads/whatsapp-image-2026-12-26-at-1-28-19-am-a5fb7d.jpg">
+    const { useState, useEffect } = React;
+
+    /* =========================================================
+       Authentic SVG Brand & Government Assets
+       ========================================================= */
+
+    function DigiLockerLogo({ className = "w-16 h-16", variant = "white" }) {
+      const fillPrimary = variant === "white" ? "#FFFFFF" : "#5F259F";
+      const fillAccent = variant === "white" ? "#5F259F" : "#FFFFFF";
+      return (
+        <svg viewBox="0 0 80 80" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M58.5 34.5C57.1 24.4 48.5 16.5 38 16.5C29.4 16.5 22 21.8 18.9 29.4C11.6 30.5 6 36.8 6 44.5C6 53 12.9 60 21.5 60H57.5C65 60 71 53.9 71 46.5C71 39.8 65.5 34.7 58.5 34.5Z"
+            fill={fillPrimary}
+          />
+          <rect x="27" y="29" width="22" height="24" rx="3" fill={fillAccent} />
+          <path d="M42 29L49 36H43.5C42.7 36 42 35.3 42 34.5V29Z" fill={fillPrimary} opacity="0.35" />
+          <rect x="31" y="39" width="14" height="2.2" rx="1.1" fill={fillPrimary} />
+          <rect x="31" y="44" width="10" height="2.2" rx="1.1" fill={fillPrimary} />
+          <circle cx="34.5" cy="34.5" r="2.2" fill={fillPrimary} />
+        </svg>
+      );
+    }
+
+    function GovEmblem({ className = "w-7 h-7", color = "#FFFFFF", showMotto = false }) {
+      return (
+        <svg viewBox={showMotto ? "0 0 80 100" : "0 0 80 80"} className={className} fill="none" aria-hidden="true">
+          <path
+            d="M40 6C36.5 6 34 8.5 34 12.2C34 14.5 35 16.5 36.2 17.8L34.5 22.5C33.5 25 34.5 28 36 30L35.5 42H44.5L44 30C45.5 28 46.5 25 45.5 22.5L43.8 17.8C45 16.5 46 14.5 46 12.2C46 8.5 43.5 6 40 6Z"
+            fill={color}
+          />
+          <circle cx="38" cy="11.5" r="0.9" fill={showMotto ? "#FFFFFF" : "#5F259F"} />
+          <circle cx="42" cy="11.5" r="0.9" fill={showMotto ? "#FFFFFF" : "#5F259F"} />
+          <path d="M37.5 14.5C38.5 15.5 41.5 15.5 42.5 14.5" stroke={showMotto ? "#FFFFFF" : "#5F259F"} strokeWidth="0.9" strokeLinecap="round" />
+          <path
+            d="M27.5 11.5C24 11.5 21.5 14 21.5 17.5C21.5 19.8 22.8 21.8 24.5 22.8L23.5 28C22.5 31 23.5 34 25.5 35.5L26 42H33.5L33 24C33 17 31 11.5 27.5 11.5Z"
+            fill={color}
+          />
+          <circle cx="25.5" cy="16.5" r="0.8" fill={showMotto ? "#FFFFFF" : "#5F259F"} />
+          <path d="M23.5 19.5H27.5" stroke={showMotto ? "#FFFFFF" : "#5F259F"} strokeWidth="0.8" strokeLinecap="round" />
+          <path
+            d="M52.5 11.5C56 11.5 58.5 14 58.5 17.5C58.5 19.8 57.2 21.8 55.5 22.8L56.5 28C57.5 31 56.5 34 54.5 35.5L54 42H46.5L47 24C47 17 49 11.5 52.5 11.5Z"
+            fill={color}
+          />
+          <circle cx="54.5" cy="16.5" r="0.8" fill={showMotto ? "#FFFFFF" : "#5F259F"} />
+          <path d="M52.5 19.5H56.5" stroke={showMotto ? "#FFFFFF" : "#5F259F"} strokeWidth="0.8" strokeLinecap="round" />
+          <path d="M36.5 21H43.5M36 25H44M36.5 29H43.5" stroke={showMotto ? "#FFFFFF" : "#5F259F"} strokeWidth="0.8" opacity="0.55" />
+          <rect x="21" y="43.5" width="38" height="3" rx="1" fill={color} />
+          <rect x="22" y="47" width="36" height="12" rx="1" fill={showMotto ? "#FFFFFF" : "none"} stroke={color} strokeWidth="1.6" />
+          <circle cx="40" cy="53" r="4.5" stroke={color} strokeWidth="1.2" />
+          <circle cx="40" cy="53" r="1" fill={color} />
+          <path d="M40 48.5V57.5M35.5 53H44.5M36.8 49.8L43.2 56.2M43.2 49.8L36.8 56.2" stroke={color} strokeWidth="0.7" />
+          <path d="M25 55.5C25 52.8 27 51 29.5 51C31 51 32 52 32.5 53.5V56.5H25V55.5Z" fill={color} />
+          <path d="M47.5 53.5C48 52 49 51 50.5 51C53 51 55 52.8 55 55.5V56.5H47.5V53.5Z" fill={color} />
+          <rect x="22" y="60.5" width="36" height="2.4" rx="1" fill={color} />
+          <path d="M24 63.5H56L52 72.5H28L24 63.5Z" fill={color} />
+          <rect x="25" y="73.5" width="30" height="2.5" rx="1" fill={color} />
+          {showMotto && (
+            <text x="40" y="87" textAnchor="middle" fill={color} fontSize="9" fontWeight="700" fontFamily="sans-serif">
+              सत्यमेव जयते
+            </text>
+          )}
+        </svg>
+      );
+    }
+
+    function UserAvatar({ className = "w-11 h-11" }) {
+      return (
+        <div className={`${className} rounded-full bg-surface p-0.5 shadow-sm overflow-hidden flex items-center justify-center shrink-0`}>
+          <svg viewBox="0 0 64 64" className="w-full h-full rounded-full" fill="none" aria-label="Rushikesh Satyawan Pawar">
+            <rect width="64" height="64" fill="#E8DDF7" />
+            <circle cx="32" cy="24" r="11" fill="#6B4C9A" />
+            <path d="M12 56C12 44.5 21 38 32 38C43 38 52 44.5 52 56" fill="#5F259F" />
+            <circle cx="32" cy="24" r="9" fill="#D9A78B" />
+            <path d="M23 22C23 16.5 27 13 32 13C37 13 41 16.5 41 22C41 19.5 38 17.5 32 17.5C26 17.5 23 19.5 23 22Z" fill="#2A1D2E" />
+          </svg>
+        </div>
+      );
+    }
+
+    function AadhaarLogo({ className = "w-12 h-10" }) {
+      return (
+        <svg viewBox="0 0 64 48" className={className} fill="none" aria-hidden="true">
+          <path d="M12 28C12 17 21 8 32 8C43 8 52 17 52 28" stroke="#E05206" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M17 28C17 19.7 23.7 13 32 13C40.3 13 47 19.7 47 28" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" />
+          <path d="M22 28C22 22.5 26.5 18 32 18C37.5 18 42 22.5 42 28" stroke="#D97706" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M27 28C27 25.2 29.2 23 32 23C34.8 23 37 25.2 37 28" stroke="#B91C1C" strokeWidth="2.6" strokeLinecap="round" />
+          <text x="32" y="42" textAnchor="middle" fill="#B91C1C" fontSize="8.5" fontWeight="700" fontFamily="sans-serif" letterSpacing="0.8">AADHAAR</text>
+        </svg>
+      );
+    }
+
+    function CredentialsIllustration() {
+      return (
+        <svg viewBox="0 0 120 96" className="w-28 h-24 shrink-0" fill="none" aria-hidden="true">
+          <circle cx="64" cy="48" r="40" fill="#E4D7F5" />
+          <circle cx="96" cy="24" r="10" fill="#D4BEF0" opacity="0.7" />
+          <circle cx="24" cy="70" r="7" fill="#D4BEF0" opacity="0.7" />
+          {/* Back layered card */}
+          <rect x="34" y="18" width="60" height="40" rx="6" transform="rotate(-8 34 18)" fill="#9E77D0" />
+          {/* Middle layered card */}
+          <rect x="32" y="24" width="64" height="42" rx="6" transform="rotate(-2 32 24)" fill="#7841B9" />
+          {/* Front digital credential card */}
+          <rect x="30" y="30" width="66" height="44" rx="7" fill="#5F259F" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="44" cy="46" r="6" fill="#EEDBFF" />
+          <rect x="54" y="42" width="28" height="3.5" rx="1.75" fill="#FFFFFF" />
+          <rect x="54" y="48.5" width="20" height="3" rx="1.5" fill="#DAB9FF" />
+          <rect x="38" y="60" width="48" height="4" rx="2" fill="#470085" />
+          <circle cx="86" cy="39" r="3" fill="#4ADE80" />
+        </svg>
+      );
+    }
+
+    function UmangBannerIllustration() {
+      return (
+        <svg viewBox="0 0 128 104" className="w-28 h-24 shrink-0" fill="none" aria-hidden="true">
+          <circle cx="68" cy="54" r="38" fill="#FFF3EB" />
+          {/* Phone body */}
+          <rect x="54" y="14" width="46" height="78" rx="8" fill="#1E1A22" />
+          <rect x="57" y="18" width="40" height="70" rx="5" fill="#FFFFFF" />
+          {/* UMANG app header inside phone */}
+          <rect x="57" y="18" width="40" height="16" rx="4" fill="#F37021" />
+          <text x="77" y="29" textAnchor="middle" fill="#FFFFFF" fontSize="6.5" fontWeight="700" fontFamily="sans-serif">UMANG</text>
+          {/* App tiles inside phone */}
+          <rect x="61" y="39" width="14" height="12" rx="2.5" fill="#FFE8D6" />
+          <rect x="79" y="39" width="14" height="12" rx="2.5" fill="#E0F2FE" />
+          <rect x="61" y="55" width="14" height="12" rx="2.5" fill="#EDE9FE" />
+          <rect x="79" y="55" width="14" height="12" rx="2.5" fill="#DCFCE7" />
+          <rect x="61" y="72" width="32" height="6" rx="3" fill="#F37021" />
+          {/* Person interacting with phone */}
+          <circle cx="34" cy="40" r="7" fill="#F37021" />
+          <circle cx="34" cy="40" r="5" fill="#D9A78B" />
+          <path d="M22 68C22 57 27 51 34 51C41 51 46 57 46 68V88H22V68Z" fill="#5F259F" />
+          <path d="M40 56L58 48" stroke="#D9A78B" strokeWidth="4.5" strokeLinecap="round" />
+          <rect x="25" y="74" width="7" height="18" rx="3" fill="#332F37" />
+          <rect x="36" y="74" width="7" height="18" rx="3" fill="#332F37" />
+        </svg>
+      );
+    }
+
+    function UtilityIcon({ type }) {
+      switch (type) {
+        case "authenticator":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <rect x="11" y="4" width="22" height="36" rx="4" fill="#E8EEF8" stroke="#3B82F6" strokeWidth="2" />
+              <rect x="17" y="18" width="10" height="9" rx="2" fill="#2563EB" />
+              <path d="M19 18V15C19 13.3 20.3 12 22 12C23.7 12 25 13.3 25 15V18" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="22" cy="22.5" r="1.3" fill="#FFFFFF" />
+            </svg>
+          );
+        case "drive":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <path d="M6 12C6 9.8 7.8 8 10 8H18L21 12H34C36.2 12 38 13.8 38 16V32C38 34.2 36.2 36 34 36H10C7.8 36 6 34.2 6 32V12Z" fill="#FBBF24" />
+              <path d="M6 16H38V32C38 34.2 36.2 36 34 36H10C7.8 36 6 34.2 6 32V16Z" fill="#F59E0B" />
+              <rect x="13" y="22" width="18" height="2.5" rx="1.25" fill="#FEF3C7" />
+            </svg>
+          );
+        case "credential":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="34" height="24" rx="4" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+              <circle cx="15" cy="21" r="4" fill="#2563EB" />
+              <rect x="22" y="18" width="12" height="2.6" rx="1.3" fill="#1D4ED8" />
+              <rect x="22" y="23" width="9" height="2.6" rx="1.3" fill="#60A5FA" />
+              <circle cx="33" cy="29" r="3.5" fill="#10B981" />
+            </svg>
+          );
+        case "govt":
+          return <GovEmblem className="w-9 h-10" color="#5F259F" />;
+        case "nominee":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <circle cx="22" cy="15" r="5" fill="#7C3AED" />
+              <path d="M12 34C12 28 16.5 24 22 24C27.5 24 32 28 32 34" fill="#7C3AED" />
+              <circle cx="11" cy="19" r="3.5" fill="#A78BFA" />
+              <path d="M5 34C5 29.5 7.5 27 11 27" stroke="#A78BFA" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="33" cy="19" r="3.5" fill="#A78BFA" />
+              <path d="M39 34C39 29.5 36.5 27 33 27" stroke="#A78BFA" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+          );
+        case "consent":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <rect x="9" y="6" width="22" height="30" rx="3" fill="#EDE9FE" stroke="#5F259F" strokeWidth="1.8" />
+              <rect x="13" y="13" width="12" height="2.4" rx="1.2" fill="#7C3AED" />
+              <rect x="13" y="18" width="9" height="2.4" rx="1.2" fill="#A78BFA" />
+              <path d="M29 21L37 24V30C37 34.5 33.5 37.5 29 39C24.5 37.5 21 34.5 21 30V24L29 21Z" fill="#5F259F" />
+              <path d="M26 30L28 32L32.5 27.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          );
+        case "activity":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="16" fill="#E0E7FF" />
+              <circle cx="22" cy="17" r="4.5" fill="#4338CA" />
+              <path d="M14 31C14 26.5 17.5 24 22 24C26.5 24 30 26.5 30 31" fill="#4338CA" />
+              <circle cx="33" cy="12" r="5" fill="#10B981" />
+              <path d="M33 9.5V12.5L35 13.5" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          );
+        case "scan":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <path d="M8 14V10C8 8.9 8.9 8 10 8H14M30 8H34C35.1 8 36 8.9 36 10V14M36 30V34C36 35.1 35.1 36 34 36H30M14 36H10C8.9 36 8 35.1 8 34V30" stroke="#5F259F" strokeWidth="2.5" strokeLinecap="round" />
+              <rect x="14" y="14" width="6" height="6" rx="1" fill="#1E1A22" />
+              <rect x="24" y="14" width="6" height="6" rx="1" fill="#1E1A22" />
+              <rect x="14" y="24" width="6" height="6" rx="1" fill="#1E1A22" />
+              <rect x="24" y="24" width="6" height="6" rx="1" fill="#5F259F" />
+              <line x1="11" y1="22" x2="33" y2="22" stroke="#5F259F" strokeWidth="2" />
+            </svg>
+          );
+        case "umang":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <rect x="12" y="5" width="20" height="34" rx="4" fill="#FFF7ED" stroke="#C94400" strokeWidth="2" />
+              <rect x="15" y="10" width="14" height="10" rx="2" fill="#C94400" />
+              <circle cx="22" cy="28" r="5" fill="#F97316" />
+              <path d="M20 28L21.5 29.5L24.5 26.5" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          );
+        case "abha":
+          return (
+            <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="16" fill="#E0F2FE" />
+              <path d="M22 12V32M12 22H32" stroke="#0284C7" strokeWidth="4.5" strokeLinecap="round" />
+              <circle cx="22" cy="22" r="4" fill="#F97316" />
+            </svg>
+          );
+        case "driving_license":
+          return (
+            <div className="w-11 h-11 overflow-hidden flex items-center justify-center rounded-sm">
+              <img
+                src="data:image/png;base64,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"
+                alt="Driving License"
+                className="w-full h-full object-cover scale-[2.1]"
+              />
+            </div>
+          );
+        default:
+          return null;
+      }
+    }
+
+    /* =========================================================
+       1. Splash Screen Component
+       ========================================================= */
+    function SplashScreen({ fadingOut, onSkip }) {
+      return (
+        <div
+          onClick={onSkip}
+          className={`min-h-screen w-full splash-gradient flex flex-col items-center justify-between px-gutter-xl py-12 text-on-primary cursor-pointer transition-opacity duration-splash-exit ease-splash-exit ${
+            fadingOut ? "opacity-0 pointer-events-none" : "opacity-100"
+          }`}
+        >
+          <div className="h-8" />
+
+          {/* Center Logo, Brand Text & Loading Bar */}
+          <div className="flex flex-col items-center w-full max-w-xs">
+            <DigiLockerLogo className="w-24 h-24 mb-gutter-sm" variant="white" />
+            <h1
+              className="font-display text-display-lg-mobile text-on-primary tracking-tight mb-gutter-xl"
+              data-design-text-token="display-lg-mobile"
+            >
+              DigiLocker
+            </h1>
+
+            {/* Horizontal Loading Progress Bar */}
+            <div className="w-48 h-1.5 rounded-full bg-lavender-track/45 overflow-hidden">
+              <div className="h-full rounded-full bg-surface animate-splash-bar" />
+            </div>
+          </div>
+
+          {/* Bottom Tagline */}
+          <div className="text-center pb-gutter-md">
+            <p
+              className="font-body text-body-md text-on-primary/90 text-balance"
+              data-design-text-token="body-md"
+            >
+              Document Wallet to Empower Citizens
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       2. Homepage Subcomponents
+       ========================================================= */
+    function TopHeader() {
+      return (
+        <header className="flex items-center justify-between px-page-margin pt-gutter-lg pb-gutter-md">
+          <div className="flex items-center gap-gutter-sm">
+            <GovEmblem className="w-7 h-8 shrink-0" color="#FFFFFF" />
+            <div className="w-px h-6 bg-on-primary/30" />
+            <DigiLockerLogo className="w-8 h-8 shrink-0" variant="white" />
+            <span
+              className="font-headline text-headline-lg text-on-primary"
+              data-design-text-token="headline-lg"
+            >
+              DigiLocker
+            </span>
+          </div>
+        </header>
+      );
+    }
+
+    function WelcomeSection() {
+      return (
+        <section className="px-page-margin pb-gutter-lg">
+          <div className="flex items-center justify-between gap-gutter-md mb-gutter-sm">
+            <h2
+              className="font-headline text-headline-md text-on-primary leading-snug"
+              data-design-text-token="headline-md"
+            >
+              Welcome, Rushikesh Satyawan Pawar!
+            </h2>
+            <UserAvatar className="w-12 h-12" />
+          </div>
+          <p
+            className="font-body text-body-sm text-on-primary/90 leading-snug max-w-xs"
+            data-design-text-token="body-sm"
+          >
+            DigiLocker 'Issued Documents' are at par with original documents as per IT ACT, 2000
+          </p>
+        </section>
+      );
+    }
+
+    function AadhaarCard({ onOpen }) {
+      return (
+        <article
+          role="button"
+          tabIndex={0}
+          onClick={onOpen}
+          onKeyDown={(e) => e.key === "Enter" && onOpen()}
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          className="relative overflow-hidden rounded-lg bg-surface text-on-surface p-gutter-lg aadhaar-shadow border border-outline-subtle cursor-pointer transition-transform duration-state-change ease-state-change active:scale-[0.99]"
+        >
+          {/* Subtle Aadhaar Watermark on Right */}
+          <div className="absolute -right-3 -bottom-3 opacity-10 pointer-events-none select-none">
+            <AadhaarLogo className="w-28 h-24" />
+          </div>
+
+          <div className="relative z-10 flex items-start gap-gutter-md">
+            <div className="w-14 h-12 rounded-md bg-surface-subtle border border-outline-subtle flex items-center justify-center shrink-0">
+              <AadhaarLogo className="w-12 h-10" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3
+                className="font-title text-title-md text-on-surface mb-0.5"
+                data-design-text-token="title-md"
+              >
+                Aadhaar Card
+              </h3>
+              <p
+                className="font-mono text-mono-md text-on-surface-variant mb-1 tabular-nums"
+                data-design-text-token="mono-md"
+              >
+                XXXX-XXXX-XXXX
+              </p>
+              <p
+                className="font-body text-body-sm text-on-surface-variant leading-tight"
+                data-design-text-token="body-sm"
+              >
+                Unique Identification Authority of India (UIDAI)
+              </p>
+            </div>
+          </div>
+        </article>
+      );
+    }
+
+    function IssuedDocumentsSection({ onSeeAll, onOpenAadhaar }) {
+      return (
+        <section className="px-page-margin pb-gutter-xl">
+          <div className="flex items-center justify-between mb-gutter-md">
+            <h3
+              className="font-headline text-headline-md text-on-primary"
+              data-design-text-token="headline-md"
+            >
+              Issued Documents
+            </h3>
+            <button
+              type="button"
+              onClick={onSeeAll}
+              data-component-id="button-pill-light"
+              data-component-type="button"
+              data-component-variant="secondary"
+              className="rounded-full bg-surface text-primary px-gutter-md py-1 font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-lavender-tint active:scale-95"
+            >
+              <span data-design-text-token="label-sm">See All</span>
+            </button>
+          </div>
+          <AadhaarCard onOpen={onOpenAadhaar} />
+        </section>
+      );
+    }
+
+    function CredentialsWalletBanner({ onViewAll }) {
+      return (
+        <section className="px-page-margin pt-gutter-lg">
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            className="rounded-lg bg-lavender-tint text-on-lavender-tint p-gutter-lg flex items-center justify-between gap-gutter-sm"
+          >
+            <div className="flex-1 min-w-0">
+              <h3
+                className="font-headline text-title-md text-on-surface mb-1"
+                data-design-text-token="title-md"
+              >
+                Your Credentials Wallet
+              </h3>
+              <p
+                className="font-body text-body-sm text-on-surface-variant mb-gutter-md"
+                data-design-text-token="body-sm"
+              >
+                All Your Identity cards in one place
+              </p>
+              <button
+                type="button"
+                onClick={onViewAll}
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-primary-deep active:scale-95"
+              >
+                <span data-design-text-token="label-sm">View All Credentials</span>
+              </button>
+            </div>
+            <CredentialsIllustration />
+          </article>
+        </section>
+      );
+    }
+
+    function UmangBanner({ onAccessUmang }) {
+      return (
+        <section className="px-page-margin pt-gutter-lg">
+          <article className="rounded-lg bg-surface text-on-surface p-gutter-lg card-shadow border border-outline-subtle flex items-center justify-between gap-gutter-sm">
+            <div className="flex-1 min-w-0">
+              <h3
+                className="font-headline text-title-md text-on-surface mb-1"
+                data-design-text-token="title-md"
+              >
+                Access UMANG in DigiLocker
+              </h3>
+              <p
+                className="font-body text-body-sm text-on-surface-variant mb-gutter-md"
+                data-design-text-token="body-sm"
+              >
+                Your one-stop destination for all Government services.
+              </p>
+              <button
+                type="button"
+                onClick={onAccessUmang}
+                data-component-id="button-umang"
+                data-component-type="button"
+                data-component-variant="primary"
+                className="inline-flex items-center justify-center rounded-full bg-umang text-on-umang px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95"
+              >
+                <span data-design-text-token="label-sm">Access UMANG</span>
+              </button>
+            </div>
+            <UmangBannerIllustration />
+          </article>
+        </section>
+      );
+    }
+
+    const UTILITY_ITEMS = [
+      { id: "authenticator", label: "Authenticator", type: "authenticator" },
+      { id: "drive", label: "Drive", type: "drive" },
+      { id: "credential", label: "Verifiable Credential", type: "credential" },
+      { id: "govt", label: "Govt. Employee", type: "govt" },
+      { id: "nominee", label: "Nominee", type: "nominee" },
+      { id: "consent", label: "My Consent", type: "consent" },
+      { id: "activity", label: "My Activity", type: "activity" },
+      { id: "scan", label: "Scan QR", type: "scan" },
+      { id: "umang", label: "UMANG", type: "umang" },
+      { id: "abha", label: "ABHA", type: "abha" },
+      { id: "driving_license", label: "Driving License", type: "driving_license" },
+    ];
+
+    function UtilityGrid({ onSelectUtility }) {
+      return (
+        <section className="px-page-margin pt-section">
+          <h3
+            className="font-headline text-headline-md text-on-surface mb-gutter-md"
+            data-design-text-token="headline-md"
+          >
+            DigiLocker Utility
+          </h3>
+          <div className="grid grid-cols-3 gap-gutter-md items-stretch">
+            {UTILITY_ITEMS.map((item) => (
+              <div
+                key={item.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelectUtility(item)}
+                onKeyDown={(e) => e.key === "Enter" && onSelectUtility(item)}
+                data-component-id="card-interactive-2"
+                data-component-type="card"
+                data-component-variant="interactive"
+                className="rounded-md bg-surface-muted text-on-surface-muted px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-sm text-center card-shadow cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-lavender-tint active:scale-95 min-h-[104px]"
+              >
+                <UtilityIcon type={item.type} />
+                <span
+                  className="font-label text-label-sm text-on-surface leading-tight text-balance"
+                  data-design-text-token="label-sm"
+                >
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    function NewInDigiLockerSection({ onSelectFeature }) {
+      return (
+        <section className="px-page-margin pt-section pb-gutter-lg">
+          <h3
+            className="font-headline text-headline-md text-on-surface mb-gutter-md"
+            data-design-text-token="headline-md"
+          >
+            New in DigiLocker
+          </h3>
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={onSelectFeature}
+            onKeyDown={(e) => e.key === "Enter" && onSelectFeature()}
+            className="rounded-lg bg-lavender-tint p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer transition-opacity duration-state-change hover:opacity-95"
+          >
+            <div>
+              <p className="font-title text-title-md text-primary mb-0.5" data-design-text-token="title-md">
+                Explore Newly Added Services
+              </p>
+              <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Fetch academic, transport, and citizen certificates directly.
+              </p>
+            </div>
+            <span className="material-symbols-outlined text-primary text-headline-lg shrink-0">arrow_forward_ios</span>
+          </div>
+        </section>
+      );
+    }
+
+    /* =========================================================
+       2b. Driving License Card & Settings Editor
+       ========================================================= */
+    const DL_STORAGE_KEY = "digilocker_dl_data_v1";
+
+    const DEFAULT_DL_DATA = {
+      name: "NEERAJ RAHUL PURANIK",
+      licenseNo: "MH12 20260076025",
+      authorization: "MCWG",
+      dateOfIssue: "2026-10-13",
+      dob: "2008-07-05",
+      swd: "RAHUL PURANIK",
+      bloodGroup: "Unknown",
+      dateOfExpiry: "2048-07-04",
+      permanentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      presentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      photoDataUrl: "",
+    };
+
+    function loadDlData() {
+      try {
+        const raw = window.localStorage.getItem(DL_STORAGE_KEY);
+        if (raw) {
+          return { ...DEFAULT_DL_DATA, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return DEFAULT_DL_DATA;
+    }
+
+    function saveDlData(data) {
+      try {
+        window.localStorage.setItem(DL_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function DlHolderPhoto({ photoDataUrl, className = "w-24 h-28" }) {
+      if (photoDataUrl) {
+        return (
+          <img
+            src={photoDataUrl}
+            alt="License Holder"
+            className={`${className} object-cover rounded-sm border border-outline-subtle`}
+          />
+        );
+      }
+      return (
+        <div className={`${className} bg-surface-muted border border-outline-subtle rounded-sm overflow-hidden flex items-center justify-center`}>
+          <svg viewBox="0 0 80 96" className="w-full h-full" fill="none" aria-label="License Holder Portrait">
+            <rect width="80" height="96" fill="#D8DCE3" />
+            <circle cx="40" cy="36" r="16" fill="#C69578" />
+            <path d="M24 34C24 22 30 16 40 16C50 16 56 22 56 34C54 27 48 24 40 24C32 24 26 27 24 34Z" fill="#231F20" />
+            <path d="M14 96C14 74 25 64 40 64C55 64 66 74 66 96" fill="#4B5563" />
+            <path d="M28 66L40 78L52 66" fill="#9CA3AF" />
+          </svg>
+        </div>
+      );
+    }
+
+    function QrCodeGraphic({ className = "w-24 h-24", seedText = "MH1220260076025" }) {
+      const size = 37;
+      let seed = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        seed ^= seedText.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      const nextBit = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) % 2 === 0;
+      };
+      const isFinder = (r, c) => {
+        const inBox = (br, bc) => r >= br && r < br + 7 && c >= bc && c < bc + 7;
+        if (inBox(0, 0) || inBox(0, size - 7) || inBox(size - 7, 0)) {
+          const lr = r >= size - 7 ? r - (size - 7) : r;
+          const lc = c >= size - 7 ? c - (size - 7) : c;
+          if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+          if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+          return false;
+        }
+        return null;
+      };
+      const isQuietZone = (r, c) => {
+        if ((r === 7 && c <= 7) || (c === 7 && r <= 7)) return true;
+        if ((r === 7 && c >= size - 8) || (c === size - 8 && r <= 7)) return true;
+        if ((r === size - 8 && c <= 7) || (c === 7 && r >= size - 8)) return true;
+        return false;
+      };
+      const rects = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const f = isFinder(r, c);
+          let dark = false;
+          if (f !== null) {
+            dark = f;
+          } else if (isQuietZone(r, c)) {
+            dark = false;
+          } else if (r === 6 || c === 6) {
+            dark = (r + c) % 2 === 0;
+          } else if (r >= size - 9 && r <= size - 5 && c >= size - 9 && c <= size - 5) {
+            const dr = r - (size - 9);
+            const dc = c - (size - 9);
+            dark = dr === 0 || dr === 4 || dc === 0 || dc === 4 || (dr === 2 && dc === 2);
+          } else {
+            dark = nextBit();
+          }
+          if (dark) {
+            rects.push(<rect key={`${r}-${c}`} x={c + 1} y={r + 1} width="1" height="1" fill="#111111" />);
+          }
+        }
+      }
+      return (
+        <svg viewBox={`0 0 ${size + 2} ${size + 2}`} className={className} shapeRendering="crispEdges" fill="none" aria-label="Driving License QR Code">
+          <rect width={size + 2} height={size + 2} fill="#FFFFFF" />
+          {rects}
+        </svg>
+      );
+    }
+
+    function DrivingLicenseView({ dlData, onBack, onOpenSettings }) {
+      const [qrZoomed, setQrZoomed] = useState(false);
+      const [activeSheet, setActiveSheet] = useState(null);
+      const [sheetFeedback, setSheetFeedback] = useState(null);
+
+      const rows = [
+        { label: "NAME", value: dlData.name },
+        { label: "License No.", value: dlData.licenseNo },
+        { label: "Authorization\nto Drive", value: dlData.authorization },
+        { label: "Date of Issue", value: dlData.dateOfIssue },
+        { label: "DOB", value: dlData.dob },
+        { label: "S/W/D", value: dlData.swd },
+        { label: "BLOOD GROUP", value: dlData.bloodGroup },
+        { label: "Date of Expiry", value: dlData.dateOfExpiry },
+        { label: "Permanent\nAddress", value: dlData.permanentAddress },
+        { label: "Present Address", value: dlData.presentAddress },
+      ];
+
+      return (
+        <div className="min-h-screen w-full bg-surface flex flex-col justify-between">
+          {/* Top Bar */}
+          <div>
+            <header className="flex items-center justify-between px-page-margin py-gutter-md bg-surface">
+              <div className="flex items-center gap-gutter-md">
+                <button
+                  type="button"
+                  onClick={onBack}
+                  aria-label="Back to DigiLocker Home"
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-muted"
+                >
+                  <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+                </button>
+                <h1 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  Driving License
+                </h1>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenSettings}
+                aria-label="Edit Driving License in Settings"
+                className="w-9 h-9 rounded-full p-0.5 bg-success overflow-hidden shrink-0"
+                title="Edit in Settings"
+              >
+                {dlData.photoDataUrl ? (
+                  <img src={dlData.photoDataUrl} alt="Profile" className="w-full h-full rounded-full object-cover" />
+                ) : (
+                  <UserAvatar className="w-full h-full" />
+                )}
+              </button>
+            </header>
+
+            {/* Main Driving License Card */}
+            <div className="px-gutter-md pb-gutter-md">
+              <article className="rounded-lg bg-surface border border-outline-subtle aadhaar-shadow px-gutter-md py-gutter-md">
+                {/* Card Header with Emblem */}
+                <div className="flex items-center justify-between pb-gutter-xs border-b border-outline-subtle mb-gutter-sm">
+                  <div className="flex items-center justify-center pl-gutter-sm">
+                    <GovEmblem className="w-11 h-14" color="#2C2830" showMotto={true} />
+                  </div>
+                  <h2 className="font-headline text-title-md text-on-surface flex-1 text-center pr-10" data-design-text-token="title-md">
+                    Driving License
+                  </h2>
+                </div>
+
+                {/* Key-Value Details */}
+                <div className="space-y-1.5">
+                  {rows.map((row) => (
+                    <div key={row.label} className="grid grid-cols-[112px_12px_1fr] items-start text-left">
+                      <span className="font-label text-label-sm text-on-surface whitespace-pre-line leading-tight" data-design-text-token="label-sm">
+                        {row.label}
+                      </span>
+                      <span className="font-label text-label-sm text-on-surface leading-tight" data-design-text-token="label-sm">
+                        :
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface leading-snug break-words" data-design-text-token="body-sm">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border-t border-outline-subtle my-gutter-md" />
+
+                {/* QR Code & Holder Photo */}
+                <div className="flex items-start justify-between gap-gutter-md px-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => setQrZoomed(true)}
+                    className="flex flex-col items-center gap-1 cursor-pointer group"
+                  >
+                    <QrCodeGraphic className="w-[90px] h-[90px] group-hover:opacity-90" seedText={dlData.licenseNo} />
+                    <span className="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                      Tap to Zoom
+                    </span>
+                  </button>
+
+                  <DlHolderPhoto photoDataUrl={dlData.photoDataUrl} className="w-[78px] h-[94px]" />
+                </div>
+
+                {/* Powered by DigiLocker Pill */}
+                <div className="mt-gutter-md flex justify-center">
+                  <div className="inline-flex items-center rounded-full bg-primary-light pr-gutter-lg pl-0.5 py-0.5 gap-gutter-sm shadow-sm">
+                    <div className="w-10 h-10 rounded-full bg-surface ring-2 ring-primary-light flex items-center justify-center">
+                      <DigiLockerLogo className="w-7 h-7" variant="purple" />
+                    </div>
+                    <div className="text-left leading-tight py-0.5">
+                      <p className="font-body text-body-sm text-on-primary leading-none" data-design-text-token="body-sm">
+                        Powered by
+                      </p>
+                      <p className="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">
+                        DigiLocker
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          {/* Bottom Card Actions Bar */}
+          <footer className="border-t border-outline-subtle bg-surface px-gutter-xl py-gutter-md flex items-center justify-around">
+            <button
+              type="button"
+              onClick={() => {
+                setSheetFeedback(null);
+                setActiveSheet("download");
+              }}
+              aria-label="Save Document"
+              className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+            >
+              <span className="material-symbols-outlined text-headline-lg">cloud_download</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSheetFeedback(null);
+                setActiveSheet("share");
+              }}
+              aria-label="Share Document"
+              className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+            >
+              <span className="material-symbols-outlined text-headline-lg">share</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              aria-label="Edit Driving License in Settings"
+              className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+            >
+              <span className="material-symbols-outlined text-headline-lg">tune</span>
+            </button>
+          </footer>
+
+          {/* QR Zoom Modal */}
+          {qrZoomed && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/50 px-gutter-xl"
+              onClick={() => setQrZoomed(false)}
+            >
+              <div
+                className="rounded-lg bg-surface p-gutter-xl flex flex-col items-center gap-gutter-md shadow-xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <QrCodeGraphic className="w-56 h-56" />
+                <p className="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                  {dlData.licenseNo}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setQrZoomed(false)}
+                  className="rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-xs font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Close</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Interactive Download / Share Bottom Sheet */}
+          {activeSheet && (
+            <div
+              className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+              onClick={() => setActiveSheet(null)}
+            >
+              <div
+                className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                  <div>
+                    <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      {activeSheet === "download" ? "Save Driving License" : "Share Driving License"}
+                    </h4>
+                    <p className="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                      {dlData.name} • {dlData.licenseNo}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSheet(null)}
+                    aria-label="Close sheet"
+                    className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                  >
+                    <span className="material-symbols-outlined text-title-md">close</span>
+                  </button>
+                </div>
+
+                {activeSheet === "download" ? (
+                  <div className="space-y-gutter-sm mb-gutter-lg">
+                    {[
+                      { id: "issued", label: "Save to Issued Documents", sub: "Keep synced in your DigiLocker wallet", icon: "workspace_premium" },
+                      { id: "pdf", label: "Generate Verified PDF Copy", sub: "Digitally signed under IT Act, 2000", icon: "picture_as_pdf" },
+                      { id: "xml", label: "Save Signed XML Record", sub: "Machine-readable verification file", icon: "code" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSheetFeedback(`${opt.label} is ready in your DigiLocker account.`)}
+                        className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                      >
+                        <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                          {opt.icon}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                            {opt.label}
+                          </p>
+                          <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                            {opt.sub}
+                          </p>
+                        </div>
+                        <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-gutter-sm mb-gutter-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        try {
+                          if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(`https://digilocker.gov.in/verify/dl/${encodeURIComponent(dlData.licenseNo)}`);
+                          }
+                        } catch (e) {}
+                        setSheetFeedback("Verification link copied to clipboard.");
+                      }}
+                      className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                    >
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                        link
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          Copy Verification Link
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          Share a time-limited verified link
+                        </p>
+                      </div>
+                      <span className="material-symbols-outlined text-on-surface-variant">content_copy</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSheetFeedback("Consent request prepared for verified Driving License sharing.")}
+                      className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                    >
+                      <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                        verified_user
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          Share with Requester Consent
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                          Authorize a verifier to view this license
+                        </p>
+                      </div>
+                      <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                    </button>
+                  </div>
+                )}
+
+                {sheetFeedback && (
+                  <div className="mb-gutter-md rounded-md bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                    <span className="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                    <p className="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                      {sheetFeedback}
+                    </p>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setActiveSheet(null)}
+                  className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                >
+                  <span data-design-text-token="label-lg">Done</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function DrivingLicenseEditorModal({ dlData, onSave, onClose }) {
+      const [form, setForm] = useState({ ...dlData });
+
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setForm((prev) => ({ ...prev, photoDataUrl: String(reader.result || "") }));
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const fields = [
+        { key: "name", label: "Name" },
+        { key: "licenseNo", label: "License No." },
+        { key: "authorization", label: "Authorization to Drive" },
+        { key: "dateOfIssue", label: "Date of Issue" },
+        { key: "dob", label: "Date of Birth (DOB)" },
+        { key: "swd", label: "S/W/D" },
+        { key: "bloodGroup", label: "Blood Group" },
+        { key: "dateOfExpiry", label: "Date of Expiry" },
+      ];
+
+      return (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/50"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-lg shadow-xl max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-gutter-md">
+              <h3 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Edit Driving License Details
+              </h3>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close editor"
+                className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface"
+              >
+                <span className="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </div>
+
+            {/* Photo Upload */}
+            <div className="flex items-center gap-gutter-md mb-gutter-md p-gutter-sm rounded-md bg-surface-muted">
+              <DlHolderPhoto photoDataUrl={form.photoDataUrl} className="w-16 h-20 shrink-0" />
+              <div className="flex-1">
+                <p className="font-label text-label-sm text-on-surface mb-1" data-design-text-token="label-sm">
+                  License Holder Photo
+                </p>
+                <label className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-gutter-md py-1 font-label text-label-sm cursor-pointer hover:bg-primary-deep">
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Change Photo</span>
+                  <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div className="space-y-gutter-sm">
+              {fields.map((f) => (
+                <div key={f.key}>
+                  <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                    {f.label}
+                  </label>
+                  <input
+                    type="text"
+                    value={form[f.key]}
+                    onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              ))}
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Permanent Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.permanentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, permanentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Present Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.presentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, presentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div className="mt-gutter-lg pt-gutter-sm space-y-gutter-sm">
+              <button
+                type="button"
+                onClick={() => setForm({ ...DEFAULT_DL_DATA })}
+                className="w-full rounded-full border border-outline bg-surface text-on-surface-variant py-gutter-xs font-label text-label-sm hover:bg-lavender-tint hover:text-primary transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-sm">Reset to Default</span>
+              </button>
+              <div className="flex items-center gap-gutter-md">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 rounded-full bg-surface-muted text-on-surface py-gutter-sm font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSave(form)}
+                  className="flex-1 rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                >
+                  <span data-design-text-token="label-lg">Save Changes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       2c. Aadhaar, PAN, Vehicle RC, Drive, QR Scanner, Activity & Consent Views
+       ========================================================= */
+    function OfficialDocShell({ title, subtitle, rows, qrSeed, onBack, badgeText = "Verified" }) {
+      const [qrZoomed, setQrZoomed] = useState(false);
+      const [toast, setToast] = useState(null);
+
+      return (
+        <div className="min-h-screen w-full bg-surface flex flex-col justify-between">
+          <div>
+            <header className="flex items-center justify-between px-page-margin py-gutter-md bg-surface">
+              <div className="flex items-center gap-gutter-md">
+                <button
+                  type="button"
+                  onClick={onBack}
+                  aria-label={`Back from ${title}`}
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-muted"
+                >
+                  <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+                </button>
+                <h1 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                  {title}
+                </h1>
+              </div>
+              <span className="inline-flex items-center gap-1 rounded-full bg-lavender-tint px-gutter-sm py-0.5 font-label text-label-sm text-success">
+                <span className="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">{badgeText}</span>
+              </span>
+            </header>
+
+            <div className="px-gutter-md pb-gutter-md">
+              <article className="rounded-lg bg-surface border border-outline-subtle aadhaar-shadow px-gutter-md py-gutter-md">
+                <div className="flex items-center justify-between pb-gutter-xs border-b border-outline-subtle mb-gutter-sm">
+                  <div className="flex items-center justify-center pl-gutter-sm">
+                    <GovEmblem className="w-11 h-14" color="#2C2830" showMotto={true} />
+                  </div>
+                  <div className="flex-1 text-center pr-6">
+                    <h2 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                      {title}
+                    </h2>
+                    <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      {subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  {rows.map((row) => (
+                    <div key={row.label} className="grid grid-cols-[112px_12px_1fr] items-start text-left">
+                      <span className="font-label text-label-sm text-on-surface whitespace-pre-line leading-tight" data-design-text-token="label-sm">
+                        {row.label}
+                      </span>
+                      <span className="font-label text-label-sm text-on-surface leading-tight" data-design-text-token="label-sm">
+                        :
+                      </span>
+                      <span className="font-body text-body-sm text-on-surface leading-snug break-words" data-design-text-token="body-sm">
+                        {row.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border-t border-outline-subtle my-gutter-md" />
+
+                <div className="flex items-start justify-between gap-gutter-md px-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => setQrZoomed(true)}
+                    className="flex flex-col items-center gap-1 cursor-pointer group"
+                  >
+                    <QrCodeGraphic className="w-[90px] h-[90px] group-hover:opacity-90" seedText={qrSeed} />
+                    <span className="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                      Tap to Zoom
+                    </span>
+                  </button>
+                  <UserAvatar className="w-20 h-20" />
+                </div>
+
+                <div className="mt-gutter-md flex justify-center">
+                  <div className="inline-flex items-center rounded-full bg-primary-light pr-gutter-lg pl-0.5 py-0.5 gap-gutter-sm shadow-sm">
+                    <div className="w-10 h-10 rounded-full bg-surface ring-2 ring-primary-light flex items-center justify-center">
+                      <DigiLockerLogo className="w-7 h-7" variant="purple" />
+                    </div>
+                    <div className="text-left leading-tight py-0.5">
+                      <p className="font-body text-body-sm text-on-primary leading-none" data-design-text-token="body-sm">
+                        Powered by
+                      </p>
+                      <p className="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">
+                        DigiLocker
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <footer className="border-t border-outline-subtle bg-surface px-gutter-xl py-gutter-sm flex items-center justify-around">
+            <button
+              type="button"
+              onClick={() => setToast(`${title} verified copy saved to your DigiLocker wallet.`)}
+              aria-label="Save Document"
+              className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+            >
+              <span className="material-symbols-outlined text-headline-md">cloud_download</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setToast(`Verification link copied for ${title}.`)}
+              aria-label="Share Document"
+              className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+            >
+              <span className="material-symbols-outlined text-headline-md">share</span>
+            </button>
+          </footer>
+
+          {qrZoomed && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/50 px-gutter-xl"
+              onClick={() => setQrZoomed(false)}
+            >
+              <div
+                className="rounded-lg bg-surface p-gutter-xl flex flex-col items-center gap-gutter-md shadow-xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <QrCodeGraphic className="w-56 h-56" seedText={qrSeed} />
+                <button
+                  type="button"
+                  onClick={() => setQrZoomed(false)}
+                  className="rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-xs font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Close</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {toast && (
+            <div
+              className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+              onClick={() => setToast(null)}
+            >
+              <div
+                className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <p className="font-body text-body-md text-on-surface mb-gutter-md" data-design-text-token="body-md">
+                  {toast}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setToast(null)}
+                  className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Done</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function DriveView({ onBack }) {
+      const [folder, setFolder] = useState("All");
+      const [files, setFiles] = useState([
+        { id: "1", name: "Passport_Front_Back.pdf", folder: "Identity", size: "1.4 MB", date: "12 Oct 2026" },
+        { id: "2", name: "SSC_Marksheet_2024.pdf", folder: "Education", size: "820 KB", date: "05 Sep 2026" },
+        { id: "3", name: "Vaccination_Certificate.pdf", folder: "Health", size: "410 KB", date: "19 Aug 2026" },
+        { id: "4", name: "Domicile_Certificate.pdf", folder: "Certificates", size: "960 KB", date: "03 Jul 2026" },
+      ]);
+
+      const handleUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const sizeKb = Math.max(1, Math.round(file.size / 1024));
+        setFiles((prev) => [
+          {
+            id: String(Date.now()),
+            name: file.name,
+            folder: folder === "All" ? "Certificates" : folder,
+            size: sizeKb > 1024 ? `${(sizeKb / 1024).toFixed(1)} MB` : `${sizeKb} KB`,
+            date: "Just now",
+          },
+          ...prev,
+        ]);
+      };
+
+      const visibleFiles = folder === "All" ? files : files.filter((f) => f.folder === folder);
+
+      return (
+        <div className="min-h-screen w-full bg-surface-subtle pb-gutter-xl">
+          <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary">
+            <div className="flex items-center gap-gutter-md mb-gutter-md">
+              <button
+                type="button"
+                onClick={onBack}
+                aria-label="Back to Home"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-on-primary hover:bg-surface/15"
+              >
+                <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+              </button>
+              <h1 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+                DigiLocker Drive
+              </h1>
+            </div>
+            <div className="rounded-md bg-surface/15 p-gutter-md">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-label text-label-sm" data-design-text-token="label-sm">Cloud Storage</span>
+                <span className="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">42.5 MB / 1 GB</span>
+              </div>
+              <div className="w-full h-1.5 rounded-full bg-surface/25 overflow-hidden">
+                <div className="w-1/12 h-full rounded-full bg-surface" />
+              </div>
+            </div>
+          </div>
+
+          <div className="px-page-margin pt-gutter-md">
+            <div className="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+              <div className="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar">
+                {["All", "Identity", "Education", "Health", "Certificates"].map((tab) => (
+                  <button
+                    key={tab}
+                    type="button"
+                    onClick={() => setFolder(tab)}
+                    className={`rounded-full px-gutter-md py-1 font-label text-label-sm whitespace-nowrap transition-colors ${
+                      folder === tab ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant border border-outline-subtle"
+                    }`}
+                  >
+                    <span data-design-text-token="label-sm">{tab}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="w-full mb-gutter-md rounded-full bg-primary text-on-primary py-gutter-sm px-gutter-lg font-label text-label-lg flex items-center justify-center gap-gutter-sm cursor-pointer hover:bg-primary-deep">
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">Upload Document to Drive</span>
+              <input type="file" onChange={handleUpload} className="hidden" />
+            </label>
+
+            <div className="space-y-gutter-sm">
+              {visibleFiles.map((f) => (
+                <div key={f.id} className="rounded-lg bg-surface p-gutter-md card-shadow border border-outline-subtle flex items-center gap-gutter-md">
+                  <div className="w-10 h-10 rounded-md bg-lavender-tint flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">description</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">
+                      {f.name}
+                    </p>
+                    <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                      {f.folder} • {f.size} • {f.date}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function QrScannerView({ onBack, dlData }) {
+      const [verifiedDoc, setVerifiedDoc] = useState(null);
+
+      const presets = [
+        { id: "dl", label: "Verify Driving License QR", doc: "Driving License", holder: dlData.name, refNo: dlData.licenseNo, issuer: "Ministry of Road Transport & Highways" },
+        { id: "aadhaar", label: "Verify Aadhaar QR", doc: "Aadhaar Card", holder: "Rushikesh Satyawan Pawar", refNo: "XXXX-XXXX-4821", issuer: "Unique Identification Authority of India" },
+        { id: "pan", label: "Verify PAN QR", doc: "PAN Verification Record", holder: "RUSHIKESH SATYAWAN PAWAR", refNo: "ABCDE1234F", issuer: "Income Tax Department" },
+      ];
+
+      return (
+        <div className="min-h-screen w-full bg-surface-subtle pb-gutter-xl">
+          <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary flex items-center gap-gutter-md">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to Home"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-on-primary hover:bg-surface/15"
+            >
+              <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+            </button>
+            <div>
+              <h1 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+                Scan & Verify QR
+              </h1>
+              <p className="font-body text-body-sm text-on-primary/85" data-design-text-token="body-sm">
+                Authenticate any DigiLocker issued document
+              </p>
+            </div>
+          </div>
+
+          <div className="p-page-margin space-y-gutter-lg">
+            <div className="rounded-xl bg-on-surface p-gutter-xl flex flex-col items-center justify-center text-center">
+              <div className="w-48 h-48 rounded-lg border-2 border-primary-light flex items-center justify-center relative mb-gutter-md">
+                <span className="material-symbols-outlined text-display-lg-mobile text-on-primary/70" aria-hidden="true">
+                  qr_code_scanner
+                </span>
+              </div>
+              <p className="font-body text-body-sm text-on-primary/80" data-design-text-token="body-sm">
+                Align QR code inside the frame or test with a sample record below
+              </p>
+            </div>
+
+            <div className="space-y-gutter-sm">
+              {presets.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setVerifiedDoc(p)}
+                  className="w-full rounded-md bg-surface border border-outline-subtle p-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint transition-colors"
+                >
+                  <span className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                    {p.label}
+                  </span>
+                  <span className="material-symbols-outlined text-primary">verified</span>
+                </button>
+              ))}
+            </div>
+
+            {verifiedDoc && (
+              <div className="rounded-lg bg-surface border border-success p-gutter-lg card-shadow">
+                <div className="flex items-center gap-gutter-sm text-success mb-gutter-sm">
+                  <span className="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+                  <span className="font-headline text-title-md" data-design-text-token="title-md">
+                    Authentic DigiLocker Record
+                  </span>
+                </div>
+                <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  {verifiedDoc.doc} — {verifiedDoc.holder}
+                </p>
+                <p className="font-mono text-mono-md text-on-surface-variant mt-0.5" data-design-text-token="mono-md">
+                  {verifiedDoc.refNo}
+                </p>
+                <p className="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">
+                  Issued by {verifiedDoc.issuer}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function ActivityLogView({ onBack }) {
+      const events = [
+        { title: "Driving License Viewed", detail: "MH12 20260076025 • Issued Documents", time: "Today, 07:15 PM", icon: "directions_car" },
+        { title: "Aadhaar Card Verified", detail: "UIDAI eKYC Sync Successful", time: "Yesterday, 04:20 PM", icon: "verified_user" },
+        { title: "PAN Verification Record Fetched", detail: "Income Tax Department", time: "18 Oct 2026", icon: "badge" },
+        { title: "Signed in on Mobile Web", detail: "Security PIN Verified", time: "12 Oct 2026", icon: "login" },
+      ];
+
+      return (
+        <div className="min-h-screen w-full bg-surface-subtle pb-gutter-xl">
+          <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary flex items-center gap-gutter-md">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to Home"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-on-primary hover:bg-surface/15"
+            >
+              <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+            </button>
+            <h1 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+              My Activity
+            </h1>
+          </div>
+
+          <div className="p-page-margin space-y-gutter-sm">
+            {events.map((ev) => (
+              <div key={ev.title} className="rounded-lg bg-surface p-gutter-md card-shadow border border-outline-subtle flex items-start gap-gutter-md">
+                <div className="w-10 h-10 rounded-full bg-lavender-tint flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-primary text-title-md" aria-hidden="true">{ev.icon}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">{ev.title}</p>
+                  <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">{ev.detail}</p>
+                  <p className="font-label text-label-sm text-primary mt-1" data-design-text-token="label-sm">{ev.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    function ConsentLogView({ onBack }) {
+      const [consents, setConsents] = useState([
+        { id: "1", requester: "Maharashtra Traffic Police", scope: "Driving License & Vehicle RC", active: true },
+        { id: "2", requester: "National Scholarship Portal", scope: "Aadhaar & Academic Marksheets", active: true },
+        { id: "3", requester: "State Bank eKYC", scope: "PAN Verification Record", active: false },
+      ]);
+
+      const toggleConsent = (id) => {
+        setConsents((prev) => prev.map((c) => (c.id === id ? { ...c, active: !c.active } : c)));
+      };
+
+      return (
+        <div className="min-h-screen w-full bg-surface-subtle pb-gutter-xl">
+          <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary flex items-center gap-gutter-md">
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to Home"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-on-primary hover:bg-surface/15"
+            >
+              <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+            </button>
+            <h1 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+              My Consent
+            </h1>
+          </div>
+
+          <div className="p-page-margin space-y-gutter-sm">
+            {consents.map((c) => (
+              <div key={c.id} className="rounded-lg bg-surface p-gutter-md card-shadow border border-outline-subtle flex items-center justify-between gap-gutter-md">
+                <div className="min-w-0 flex-1">
+                  <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">{c.requester}</p>
+                  <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">{c.scope}</p>
+                  <span className={`inline-block mt-1 font-label text-label-sm ${c.active ? "text-success" : "text-error"}`} data-design-text-token="label-sm">
+                    {c.active ? "Active Consent" : "Revoked"}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleConsent(c.id)}
+                  className={`rounded-full px-gutter-md py-1 font-label text-label-sm ${
+                    c.active ? "bg-surface-muted text-error hover:bg-lavender-tint" : "bg-primary text-on-primary"
+                  }`}
+                >
+                  <span data-design-text-token="label-sm">{c.active ? "Revoke" : "Grant"}</span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================
+       3. Fixed Bottom Navigation Bar
+       ========================================================= */
+    function BottomNav({ activeTab, onChangeTab }) {
+      const navItems = [
+        { id: "home", label: "Home", icon: "cloud_done" },
+        { id: "search", label: "Search", icon: "search" },
+        { id: "issued", label: "Issued", icon: "workspace_premium" },
+        { id: "menu", label: "Menu", icon: "person" },
+      ];
+
+      return (
+        <nav
+          aria-label="Primary Navigation"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-subtle nav-shadow z-40 px-gutter-sm py-gutter-sm flex items-center justify-between"
+        >
+          <div className="flex flex-1 items-center justify-around">
+            {navItems.map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onChangeTab(item.id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1 rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
+                    isActive ? "text-primary" : "text-nav-inactive hover:text-on-surface"
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-headline-lg"
+                    style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  <span
+                    className={`font-label text-label-sm ${isActive ? "text-primary" : "text-nav-inactive"}`}
+                    data-design-text-token="label-sm"
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* UMANG Button at Far Right */}
+          <button
+            type="button"
+            onClick={() => onChangeTab("umang")}
+            className="ml-gutter-xs rounded-DEFAULT bg-umang text-on-umang px-gutter-md py-gutter-sm font-label text-label-sm shrink-0 transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95"
+          >
+            <span data-design-text-token="label-sm">UMANG</span>
+          </button>
+        </nav>
+      );
+    }
+
+    /* =========================================================
+       4. Main App Shell & Interactive Modal Sheet
+       ========================================================= */
+    function DigiLockerApp() {
+      const [showSplash, setShowSplash] = useState(true);
+      const [fadingSplash, setFadingSplash] = useState(false);
+      const [activeTab, setActiveTab] = useState("home");
+      const [modalInfo, setModalInfo] = useState(null);
+      const [dlData, setDlData] = useState(() => loadDlData());
+      const [dlLoading, setDlLoading] = useState(false);
+      const [activeSubView, setActiveSubView] = useState(null);
+      const [showDlEditor, setShowDlEditor] = useState(false);
+
+      useEffect(() => {
+        const fadeTimer = setTimeout(() => setFadingSplash(true), 2200);
+        const hideTimer = setTimeout(() => setShowSplash(false), 2650);
+        return () => {
+          clearTimeout(fadeTimer);
+          clearTimeout(hideTimer);
+        };
+      }, []);
+
+      const skipSplash = () => {
+        setFadingSplash(true);
+        setTimeout(() => setShowSplash(false), 300);
+      };
+
+      const replaySplash = () => {
+        setFadingSplash(false);
+        setShowSplash(true);
+        setTimeout(() => setFadingSplash(true), 2200);
+        setTimeout(() => setShowSplash(false), 2650);
+      };
+
+      const openDrivingLicense = () => {
+        setDlLoading(true);
+        setTimeout(() => {
+          window.location.href = "../digilocker_driving_license/code.html";
+        }, 900);
+      };
+
+      const handleNavTab = (tab) => {
+        if (tab === "search") {
+          window.location.href = "../digilocker_search_documents/code.html";
+        } else if (tab === "menu") {
+          window.location.href = "../digilocker_profile_settings/code.html";
+        } else {
+          setActiveTab(tab);
+        }
+      };
+
+      return (
+        <div className="min-h-screen w-full flex justify-center bg-surface-muted">
+          <div className="w-full max-w-[430px] min-h-screen bg-surface relative shadow-lg overflow-x-hidden">
+            {showSplash ? (
+              <SplashScreen fadingOut={fadingSplash} onSkip={skipSplash} />
+            ) : activeSubView === "dl" ? (
+              <DrivingLicenseView
+                dlData={dlData}
+                onBack={() => setActiveSubView(null)}
+                onOpenSettings={() => {
+                  setActiveSubView(null);
+                  setActiveTab("menu");
+                  setShowDlEditor(true);
+                }}
+              />
+            ) : activeSubView === "aadhaar" ? (
+              <OfficialDocShell
+                title="Aadhaar Card"
+                subtitle="Unique Identification Authority of India"
+                qrSeed="AADHAAR-4821-RUSHIKESH"
+                onBack={() => setActiveSubView(null)}
+                rows={[
+                  { label: "NAME", value: "Rushikesh Satyawan Pawar" },
+                  { label: "Aadhaar No.", value: "XXXX-XXXX-4821" },
+                  { label: "DOB", value: "14/08/1998" },
+                  { label: "Gender", value: "Male" },
+                  { label: "Mobile", value: "+91 98XXX XX412" },
+                  { label: "Address", value: "Vadgaon Budruk, Sinhgad Road, Pune, Maharashtra - 411041" },
+                ]}
+              />
+            ) : activeSubView === "pan" ? (
+              <OfficialDocShell
+                title="PAN Verification Record"
+                subtitle="Income Tax Department"
+                qrSeed="PAN-ABCDE1234F"
+                onBack={() => setActiveSubView(null)}
+                rows={[
+                  { label: "PAN Number", value: "ABCDE1234F" },
+                  { label: "NAME", value: "RUSHIKESH SATYAWAN PAWAR" },
+                  { label: "Father's Name", value: "SATYAWAN PAWAR" },
+                  { label: "DOB", value: "14/08/1998" },
+                  { label: "Status", value: "Active & Linked with Aadhaar" },
+                ]}
+              />
+            ) : activeSubView === "rc" ? (
+              <OfficialDocShell
+                title="Vehicle Registration (RC)"
+                subtitle="Ministry of Road Transport & Highways"
+                qrSeed="RC-MH12AB1234"
+                onBack={() => setActiveSubView(null)}
+                rows={[
+                  { label: "Reg. No.", value: "MH12 AB 1234" },
+                  { label: "Owner Name", value: "RUSHIKESH SATYAWAN PAWAR" },
+                  { label: "Vehicle Class", value: "LMV (Motor Car)" },
+                  { label: "Fuel Type", value: "PETROL" },
+                  { label: "Maker / Model", value: "MARUTI SUZUKI SWIFT VXI" },
+                  { label: "Reg. Date", value: "2022-04-18" },
+                  { label: "Valid Upto", value: "2037-04-17" },
+                ]}
+              />
+            ) : activeSubView === "drive" ? (
+              <DriveView onBack={() => setActiveSubView(null)} />
+            ) : activeSubView === "scan_qr" ? (
+              <QrScannerView onBack={() => setActiveSubView(null)} dlData={dlData} />
+            ) : activeSubView === "activity" ? (
+              <ActivityLogView onBack={() => setActiveSubView(null)} />
+            ) : activeSubView === "consent" ? (
+              <ConsentLogView onBack={() => setActiveSubView(null)} />
+            ) : (
+              <>
+                <main className="pb-24">
+                  {activeTab === "home" && (
+                    <>
+                      {/* Purple Top Section: Header + Welcome + Issued Documents */}
+                      <div className="header-gradient rounded-b-xl">
+                        <TopHeader />
+                        <WelcomeSection />
+                        <IssuedDocumentsSection
+                          onSeeAll={() => setActiveTab("issued")}
+                          onOpenAadhaar={() => setActiveSubView("aadhaar")}
+                        />
+                      </div>
+
+                      {/* Promotional Banners & DigiLocker Utility Grid */}
+                      <CredentialsWalletBanner
+                        onViewAll={() =>
+                          setModalInfo({
+                            title: "Your Credentials Wallet",
+                            subtitle: "Verified Identity Cards",
+                            body: "Access your Aadhaar Card, PAN Verification Record, Driving Licence, and APAAR ID securely in one place.",
+                          })
+                        }
+                      />
+
+                      <UmangBanner onAccessUmang={() => setActiveTab("umang")} />
+
+                      <UtilityGrid
+                        onSelectUtility={(item) => {
+                          if (item.id === "driving_license") {
+                            openDrivingLicense();
+                            return;
+                          }
+                          if (item.id === "drive") {
+                            setActiveSubView("drive");
+                            return;
+                          }
+                          if (item.id === "scan_qr") {
+                            setActiveSubView("scan_qr");
+                            return;
+                          }
+                          if (item.id === "my_activity") {
+                            setActiveSubView("activity");
+                            return;
+                          }
+                          if (item.id === "my_consent") {
+                            setActiveSubView("consent");
+                            return;
+                          }
+                          setModalInfo({
+                            title: item.label,
+                            subtitle: "DigiLocker Utility",
+                            body: `${item.label} service is ready. You can authenticate, verify, or manage citizen records directly from this module.`,
+                          });
+                        }}
+                      />
+
+                      <NewInDigiLockerSection
+                        onSelectFeature={() =>
+                          setModalInfo({
+                            title: "New in DigiLocker",
+                            subtitle: "Latest Citizen Services",
+                            body: "Discover newly onboarded central and state government document issuers, academic boards, and healthcare records.",
+                          })
+                        }
+                      />
+                    </>
+                  )}
+
+                  {activeTab === "search" && (
+                    <div>
+                      <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary">
+                        <h2 className="font-headline text-headline-lg mb-gutter-sm" data-design-text-token="headline-lg">
+                          Search Documents
+                        </h2>
+                        <input
+                          type="search"
+                          placeholder="Search Aadhaar, PAN, Driving Licence..."
+                          className="w-full rounded-DEFAULT bg-surface text-on-surface px-gutter-md py-gutter-sm font-body text-body-md border-0 focus:ring-2 focus:ring-lavender-track"
+                        />
+                      </div>
+                      <div className="p-page-margin space-y-gutter-md">
+                        <p className="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">
+                          Popular Issuers
+                        </p>
+                        {["Unique Identification Authority of India", "Income Tax Department", "Ministry of Road Transport", "CBSE Digital Academic Repository"].map((issuer) => (
+                          <div
+                            key={issuer}
+                            onClick={() =>
+                              setModalInfo({
+                                title: issuer,
+                                subtitle: "Document Issuer",
+                                body: `Browse and fetch official documents issued by ${issuer}.`,
+                              })
+                            }
+                            className="rounded-md bg-surface-muted p-gutter-md flex items-center justify-between cursor-pointer hover:bg-lavender-tint"
+                          >
+                            <span className="font-body text-body-md text-on-surface" data-design-text-token="body-md">{issuer}</span>
+                            <span className="material-symbols-outlined text-primary">chevron_right</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "issued" && (
+                    <div>
+                      <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary">
+                        <h2 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+                          Issued Documents
+                        </h2>
+                        <p className="font-body text-body-sm text-on-primary/85" data-design-text-token="body-sm">
+                          At par with original documents as per IT ACT, 2000
+                        </p>
+                      </div>
+                      <div className="p-page-margin space-y-gutter-md">
+                        <AadhaarCard onOpen={() => setActiveSubView("aadhaar")} />
+                        <article
+                          role="button"
+                          tabIndex={0}
+                          onClick={openDrivingLicense}
+                          onKeyDown={(e) => e.key === "Enter" && openDrivingLicense()}
+                          data-component-id="card-elevated"
+                          data-component-type="card"
+                          data-component-variant="elevated"
+                          className="relative overflow-hidden rounded-lg bg-surface text-on-surface p-gutter-lg aadhaar-shadow border border-outline-subtle cursor-pointer transition-transform duration-state-change ease-state-change active:scale-[0.99]"
+                        >
+                          <div className="flex items-start gap-gutter-md">
+                            <div className="w-14 h-12 rounded-md bg-surface-subtle border border-outline-subtle flex items-center justify-center shrink-0 overflow-hidden">
+                              <img
+                                src="data:image/png;base64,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"
+                                alt="Driving License"
+                                className="w-11 h-11 object-cover scale-[2.1]"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h3
+                                className="font-title text-title-md text-on-surface mb-0.5"
+                                data-design-text-token="title-md"
+                              >
+                                Driving License
+                              </h3>
+                              <p
+                                className="font-mono text-mono-md text-on-surface-variant mb-1 tabular-nums"
+                                data-design-text-token="mono-md"
+                              >
+                                {dlData.licenseNo}
+                              </p>
+                              <p
+                                className="font-body text-body-sm text-on-surface-variant leading-tight"
+                                data-design-text-token="body-sm"
+                              >
+                                Ministry of Road Transport and Highways ({dlData.name})
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+
+                        <article
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setActiveSubView("pan")}
+                          onKeyDown={(e) => e.key === "Enter" && setActiveSubView("pan")}
+                          data-component-id="card-elevated"
+                          data-component-type="card"
+                          data-component-variant="elevated"
+                          className="relative overflow-hidden rounded-lg bg-surface text-on-surface p-gutter-lg aadhaar-shadow border border-outline-subtle cursor-pointer transition-transform duration-state-change ease-state-change active:scale-[0.99]"
+                        >
+                          <div className="flex items-start gap-gutter-md">
+                            <div className="w-14 h-12 rounded-md bg-lavender-tint border border-outline-subtle flex items-center justify-center shrink-0">
+                              <span className="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">badge</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h3 className="font-title text-title-md text-on-surface mb-0.5" data-design-text-token="title-md">
+                                PAN Verification Record
+                              </h3>
+                              <p className="font-mono text-mono-md text-on-surface-variant mb-1 tabular-nums" data-design-text-token="mono-md">
+                                ABCDE1234F
+                              </p>
+                              <p className="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">
+                                Income Tax Department
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+
+                        <article
+                          role="button"
+                          tabIndex={0}
+                          onClick={() => setActiveSubView("rc")}
+                          onKeyDown={(e) => e.key === "Enter" && setActiveSubView("rc")}
+                          data-component-id="card-elevated"
+                          data-component-type="card"
+                          data-component-variant="elevated"
+                          className="relative overflow-hidden rounded-lg bg-surface text-on-surface p-gutter-lg aadhaar-shadow border border-outline-subtle cursor-pointer transition-transform duration-state-change ease-state-change active:scale-[0.99]"
+                        >
+                          <div className="flex items-start gap-gutter-md">
+                            <div className="w-14 h-12 rounded-md bg-lavender-tint border border-outline-subtle flex items-center justify-center shrink-0">
+                              <span className="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">directions_car</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h3 className="font-title text-title-md text-on-surface mb-0.5" data-design-text-token="title-md">
+                                Vehicle Registration (RC)
+                              </h3>
+                              <p className="font-mono text-mono-md text-on-surface-variant mb-1 tabular-nums" data-design-text-token="mono-md">
+                                MH12 AB 1234
+                              </p>
+                              <p className="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">
+                                Ministry of Road Transport and Highways
+                              </p>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "menu" && (
+                    <div>
+                      <div className="header-gradient px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary flex items-center gap-gutter-md">
+                        <UserAvatar className="w-14 h-14" />
+                        <div>
+                          <h2 className="font-headline text-headline-md" data-design-text-token="headline-md">
+                            Rushikesh Satyawan Pawar
+                          </h2>
+                          <p className="font-body text-body-sm text-on-primary/85" data-design-text-token="body-sm">
+                            Verified DigiLocker Citizen Account
+                          </p>
+                        </div>
+                      </div>
+                      <div className="p-page-margin space-y-gutter-sm">
+                        <p className="font-label text-label-sm text-on-surface-variant px-1" data-design-text-token="label-sm">
+                          Settings
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setShowDlEditor(true)}
+                          className="w-full rounded-md bg-surface-muted p-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint"
+                        >
+                          <div>
+                            <span className="block font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                              Edit Driving License Details
+                            </span>
+                            <span className="block font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                              Update name, photo, license no., dates & address
+                            </span>
+                          </div>
+                          <span className="material-symbols-outlined text-primary">edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={replaySplash}
+                          className="w-full rounded-md bg-surface-muted p-gutter-md flex items-center justify-between text-left hover:bg-lavender-tint"
+                        >
+                          <span className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                            Replay Splash Screen
+                          </span>
+                          <span className="material-symbols-outlined text-primary">replay</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeTab === "umang" && (
+                    <div>
+                      <div className="bg-umang px-page-margin pt-gutter-lg pb-gutter-lg text-on-umang">
+                        <h2 className="font-headline text-headline-lg" data-design-text-token="headline-lg">
+                          UMANG Services
+                        </h2>
+                        <p className="font-body text-body-sm text-on-umang/90" data-design-text-token="body-sm">
+                          Unified Mobile Application for New-age Governance
+                        </p>
+                      </div>
+                      <div className="p-page-margin space-y-gutter-md">
+                        <UmangBanner
+                          onAccessUmang={() =>
+                            setModalInfo({
+                              title: "UMANG Portal",
+                              subtitle: "Government Services",
+                              body: "EPFO, CBSE, e-RaktKosh, and 1,500+ central and state government services are integrated inside DigiLocker.",
+                            })
+                          }
+                        />
+                      </div>
+                    </div>
+                  )}
+                </main>
+
+                <BottomNav activeTab={activeTab} onChangeTab={handleNavTab} />
+              </>
+            )}
+
+            {/* 3.5-Second Driving License Loader Overlay */}
+            {dlLoading && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/45 px-gutter-xl">
+                <div className="w-full max-w-[300px] rounded-lg bg-surface p-gutter-xl flex flex-col items-center text-center shadow-xl">
+                  <div className="w-12 h-12 rounded-full border-4 border-lavender-tint border-t-primary animate-spin mb-gutter-md" />
+                  <h4 className="font-headline text-title-md text-on-surface mb-1" data-design-text-token="title-md">
+                    Fetching Driving License
+                  </h4>
+                  <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                    Connecting to Ministry of Road Transport & Highways...
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Driving License Settings Editor Modal */}
+            {showDlEditor && (
+              <DrivingLicenseEditorModal
+                dlData={dlData}
+                onClose={() => setShowDlEditor(false)}
+                onSave={(updated) => {
+                  setDlData(updated);
+                  saveDlData(updated);
+                  setShowDlEditor(false);
+                  setModalInfo({
+                    title: "Driving License Updated",
+                    subtitle: "Settings Saved",
+                    body: "All Driving License details and photo have been updated. Open Driving License from DigiLocker Utility to view the updated card.",
+                  });
+                }}
+              />
+            )}
+
+            {/* Simple Bottom Modal Sheet for Interactive Feedback */}
+            {modalInfo && (
+              <div
+                className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+                onClick={() => setModalInfo(null)}
+              >
+                <div
+                  className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-start justify-between gap-gutter-md mb-gutter-sm">
+                    <div>
+                      <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                        {modalInfo.title}
+                      </h4>
+                      <p className="font-label text-label-sm text-primary" data-design-text-token="label-sm">
+                        {modalInfo.subtitle}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setModalInfo(null)}
+                      aria-label="Close dialog"
+                      className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                    >
+                      <span className="material-symbols-outlined text-title-md">close</span>
+                    </button>
+                  </div>
+                  <p className="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+                    {modalInfo.body}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setModalInfo(null)}
+                    className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                  >
+                    <span data-design-text-token="label-lg">Done</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<DigiLockerApp />);
+  </script>
+
+
+</body></html>

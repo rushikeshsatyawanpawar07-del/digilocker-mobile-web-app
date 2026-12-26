@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DigiLocker — Driving License</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5F259F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#470085',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#7841B9',
+        'on-primary-light': '#FFFFFF',
+        'lavender-tint': '#F2ECFA',
+        'on-lavender-tint': '#1E1A22',
+        'lavender-track': '#9E77D0',
+        'umang': '#C94400',
+        'on-umang': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1A22',
+        'surface-muted': '#F4F5F8',
+        'on-surface-muted': '#1E1A22',
+        'surface-subtle': '#F9FAFC',
+        'on-surface-variant': '#5C5B66',
+        'outline': '#E2E4EA',
+        'outline-subtle': '#EEEFF3',
+        'nav-inactive': '#6E707A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'warning': '#B06000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'nav-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'splash-exit': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'splash-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'splash-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8E0EB;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .aadhaar-shadow {
+      box-shadow: 0 4px 14px rgba(30, 26, 34, 0.08);
+    }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const DL_STORAGE_KEY = "digilocker_dl_data_v1";
+
+    const DEFAULT_DL_DATA = {
+      name: "NEERAJ RAHUL PURANIK",
+      licenseNo: "MH12 20260076025",
+      authorization: "MCWG",
+      dateOfIssue: "2026-10-13",
+      dob: "2008-07-05",
+      swd: "RAHUL PURANIK",
+      bloodGroup: "Unknown",
+      dateOfExpiry: "2048-07-04",
+      permanentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      presentAddress: "SHIVSHRADHA SINHGAD ROAD DR. ADATE, LANE VADGAON BUDRUK PUNE, Pune City,Pune,MH, 411041",
+      photoDataUrl: "",
+    };
+
+    function loadDlData() {
+      try {
+        const raw = window.localStorage.getItem(DL_STORAGE_KEY);
+        if (raw) {
+          return { ...DEFAULT_DL_DATA, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+      return DEFAULT_DL_DATA;
+    }
+
+    function saveDlData(data) {
+      try {
+        window.localStorage.setItem(DL_STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function DigiLockerLogo({ className = "w-7 h-7", variant = "purple" }) {
+      const fillPrimary = variant === "white" ? "#FFFFFF" : "#5F259F";
+      const fillAccent = variant === "white" ? "#5F259F" : "#FFFFFF";
+      return (
+        <svg viewBox="0 0 80 80" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M58.5 34.5C57.1 24.4 48.5 16.5 38 16.5C29.4 16.5 22 21.8 18.9 29.4C11.6 30.5 6 36.8 6 44.5C6 53 12.9 60 21.5 60H57.5C65 60 71 53.9 71 46.5C71 39.8 65.5 34.7 58.5 34.5Z"
+            fill={fillPrimary}
+          />
+          <rect x="27" y="29" width="22" height="24" rx="3" fill={fillAccent} />
+          <path d="M42 29L49 36H43.5C42.7 36 42 35.3 42 34.5V29Z" fill={fillPrimary} opacity="0.35" />
+          <rect x="31" y="39" width="14" height="2.2" rx="1.1" fill={fillPrimary} />
+          <rect x="31" y="44" width="10" height="2.2" rx="1.1" fill={fillPrimary} />
+          <circle cx="34.5" cy="34.5" r="2.2" fill={fillPrimary} />
+        </svg>
+      );
+    }
+
+    function GovEmblem({ className = "w-10 h-12", color = "#2C2830" }) {
+      return (
+        <svg viewBox="0 0 80 100" className={className} fill="none" aria-label="Satyamev Jayate National Emblem">
+          {/* Center Lion */}
+          <path
+            d="M40 6C36.5 6 34 8.5 34 12.2C34 14.5 35 16.5 36.2 17.8L34.5 22.5C33.5 25 34.5 28 36 30L35.5 42H44.5L44 30C45.5 28 46.5 25 45.5 22.5L43.8 17.8C45 16.5 46 14.5 46 12.2C46 8.5 43.5 6 40 6Z"
+            fill={color}
+          />
+          {/* Center Lion Face Details */}
+          <circle cx="38" cy="11.5" r="0.9" fill="#FFFFFF" />
+          <circle cx="42" cy="11.5" r="0.9" fill="#FFFFFF" />
+          <path d="M37.5 14.5C38.5 15.5 41.5 15.5 42.5 14.5" stroke="#FFFFFF" strokeWidth="0.9" strokeLinecap="round" />
+          {/* Left Lion */}
+          <path
+            d="M27.5 11.5C24 11.5 21.5 14 21.5 17.5C21.5 19.8 22.8 21.8 24.5 22.8L23.5 28C22.5 31 23.5 34 25.5 35.5L26 42H33.5L33 24C33 17 31 11.5 27.5 11.5Z"
+            fill={color}
+          />
+          <circle cx="25.5" cy="16.5" r="0.8" fill="#FFFFFF" />
+          <path d="M23.5 19.5H27.5" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
+          {/* Right Lion */}
+          <path
+            d="M52.5 11.5C56 11.5 58.5 14 58.5 17.5C58.5 19.8 57.2 21.8 55.5 22.8L56.5 28C57.5 31 56.5 34 54.5 35.5L54 42H46.5L47 24C47 17 49 11.5 52.5 11.5Z"
+            fill={color}
+          />
+          <circle cx="54.5" cy="16.5" r="0.8" fill="#FFFFFF" />
+          <path d="M52.5 19.5H56.5" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
+          {/* Mane Fluting */}
+          <path d="M36.5 21H43.5M36 25H44M36.5 29H43.5" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.55" />
+          <path d="M25.5 26H31.5M26 30H31.5" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.55" />
+          <path d="M48.5 26H54.5M48.5 30H54" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.55" />
+
+          {/* Abacus Bar */}
+          <rect x="21" y="43.5" width="38" height="3" rx="1" fill={color} />
+          <rect x="22" y="47" width="36" height="12" rx="1" fill="#FFFFFF" stroke={color} strokeWidth="1.6" />
+
+          {/* Ashoka Chakra in Center of Abacus */}
+          <circle cx="40" cy="53" r="4.5" stroke={color} strokeWidth="1.2" />
+          <circle cx="40" cy="53" r="1" fill={color} />
+          <path d="M40 48.5V57.5M35.5 53H44.5M36.8 49.8L43.2 56.2M43.2 49.8L36.8 56.2" stroke={color} strokeWidth="0.7" />
+
+          {/* Bull (left) and Horse (right) silhouettes on Abacus */}
+          <path d="M25 55.5C25 52.8 27 51 29.5 51C31 51 32 52 32.5 53.5V56.5H25V55.5Z" fill={color} />
+          <path d="M47.5 53.5C48 52 49 51 50.5 51C53 51 55 52.8 55 55.5V56.5H47.5V53.5Z" fill={color} />
+
+          {/* Inverted Bell Lotus Base */}
+          <rect x="22" y="60.5" width="36" height="2.4" rx="1" fill={color} />
+          <path d="M24 63.5H56L52 72.5H28L24 63.5Z" fill={color} />
+          <path d="M29 64.5V71.5M34.5 64.5V71.5M40 64.5V71.5M45.5 64.5V71.5M51 64.5V71.5" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.6" />
+          <rect x="25" y="73.5" width="30" height="2.5" rx="1" fill={color} />
+
+          {/* Satyamev Jayate */}
+          <text
+            x="40"
+            y="87"
+            textAnchor="middle"
+            fill={color}
+            fontSize="9"
+            fontWeight="700"
+            fontFamily="sans-serif"
+          >
+            सत्यमेव जयते
+          </text>
+        </svg>
+      );
+    }
+
+    function UserAvatar({ className = "w-full h-full" }) {
+      return (
+        <div className={`${className} rounded-full bg-surface p-0.5 shadow-sm overflow-hidden flex items-center justify-center shrink-0`}>
+          <svg viewBox="0 0 64 64" className="w-full h-full rounded-full" fill="none" aria-label="Citizen Profile">
+            <rect width="64" height="64" fill="#E8DDF7" />
+            <circle cx="32" cy="24" r="11" fill="#6B4C9A" />
+            <path d="M12 56C12 44.5 21 38 32 38C43 38 52 44.5 52 56" fill="#5F259F" />
+            <circle cx="32" cy="24" r="9" fill="#D9A78B" />
+            <path d="M23 22C23 16.5 27 13 32 13C37 13 41 16.5 41 22C41 19.5 38 17.5 32 17.5C26 17.5 23 19.5 23 22Z" fill="#2A1D2E" />
+          </svg>
+        </div>
+      );
+    }
+
+    function DlHolderPhoto({ photoDataUrl, className = "w-20 h-24" }) {
+      if (photoDataUrl) {
+        return (
+          <img
+            src={photoDataUrl}
+            alt="License Holder"
+            className={`${className} object-cover rounded-sm border border-outline-subtle`}
+          />
+        );
+      }
+      return (
+        <div className={`${className} bg-surface-muted border border-outline-subtle rounded-sm overflow-hidden flex items-center justify-center`}>
+          <svg viewBox="0 0 80 96" className="w-full h-full" fill="none" aria-label="License Holder Portrait">
+            <rect width="80" height="96" fill="#D8DCE3" />
+            <circle cx="40" cy="36" r="16" fill="#C69578" />
+            <path d="M24 34C24 22 30 16 40 16C50 16 56 22 56 34C54 27 48 24 40 24C32 24 26 27 24 34Z" fill="#231F20" />
+            <path d="M14 96C14 74 25 64 40 64C55 64 66 74 66 96" fill="#4B5563" />
+            <path d="M28 66L40 78L52 66" fill="#9CA3AF" />
+          </svg>
+        </div>
+      );
+    }
+
+    function QrCodeGraphic({ className = "w-24 h-24", seedText = "MH1220260076025" }) {
+      const size = 37;
+      let seed = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        seed ^= seedText.charCodeAt(i);
+        seed = Math.imul(seed, 16777619);
+      }
+      const nextBit = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) % 2 === 0;
+      };
+
+      const isFinder = (r, c) => {
+        const inBox = (br, bc) => r >= br && r < br + 7 && c >= bc && c < bc + 7;
+        if (inBox(0, 0) || inBox(0, size - 7) || inBox(size - 7, 0)) {
+          const lr = r >= size - 7 ? r - (size - 7) : r;
+          const lc = c >= size - 7 ? c - (size - 7) : c;
+          if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+          if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+          return false;
+        }
+        return null;
+      };
+
+      const isQuietZone = (r, c) => {
+        if ((r === 7 && c <= 7) || (c === 7 && r <= 7)) return true;
+        if ((r === 7 && c >= size - 8) || (c === size - 8 && r <= 7)) return true;
+        if ((r === size - 8 && c <= 7) || (c === 7 && r >= size - 8)) return true;
+        return false;
+      };
+
+      const rects = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const f = isFinder(r, c);
+          let dark = false;
+          if (f !== null) {
+            dark = f;
+          } else if (isQuietZone(r, c)) {
+            dark = false;
+          } else if (r === 6 || c === 6) {
+            dark = (r + c) % 2 === 0;
+          } else if (r >= size - 9 && r <= size - 5 && c >= size - 9 && c <= size - 5) {
+            const dr = r - (size - 9);
+            const dc = c - (size - 9);
+            dark = dr === 0 || dr === 4 || dc === 0 || dc === 4 || (dr === 2 && dc === 2);
+          } else {
+            dark = nextBit();
+          }
+          if (dark) {
+            rects.push(<rect key={`${r}-${c}`} x={c + 1} y={r + 1} width="1" height="1" fill="#111111" />);
+          }
+        }
+      }
+
+      return (
+        <svg viewBox={`0 0 ${size + 2} ${size + 2}`} className={className} shapeRendering="crispEdges" fill="none" aria-label="Driving License QR Code">
+          <rect width={size + 2} height={size + 2} fill="#FFFFFF" />
+          {rects}
+        </svg>
+      );
+    }
+
+    function DrivingLicenseEditorModal({ dlData, onSave, onClose }) {
+      const [form, setForm] = useState({ ...dlData });
+
+      const handlePhotoUpload = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          setForm((prev) => ({ ...prev, photoDataUrl: String(reader.result || "") }));
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const fields = [
+        { key: "name", label: "Name" },
+        { key: "licenseNo", label: "License No." },
+        { key: "authorization", label: "Authorization to Drive" },
+        { key: "dateOfIssue", label: "Date of Issue" },
+        { key: "dob", label: "Date of Birth (DOB)" },
+        { key: "swd", label: "S/W/D" },
+        { key: "bloodGroup", label: "Blood Group" },
+        { key: "dateOfExpiry", label: "Date of Expiry" },
+      ];
+
+      return (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/50"
+          onClick={onClose}
+        >
+          <div
+            className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-lg shadow-xl max-h-[88vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-gutter-md">
+              <h3 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Edit Driving License Details
+              </h3>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close editor"
+                className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface"
+              >
+                <span className="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-gutter-md mb-gutter-md p-gutter-sm rounded-md bg-surface-muted">
+              <DlHolderPhoto photoDataUrl={form.photoDataUrl} className="w-16 h-20 shrink-0" />
+              <div className="flex-1">
+                <p className="font-label text-label-sm text-on-surface mb-1" data-design-text-token="label-sm">
+                  License Holder Photo
+                </p>
+                <label className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-gutter-md py-1 font-label text-label-sm cursor-pointer hover:bg-primary-deep">
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-sm">Change Photo</span>
+                  <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div className="space-y-gutter-sm">
+              {fields.map((f) => (
+                <div key={f.key}>
+                  <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                    {f.label}
+                  </label>
+                  <input
+                    type="text"
+                    value={form[f.key]}
+                    onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                    className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                </div>
+              ))}
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Permanent Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.permanentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, permanentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+
+              <div>
+                <label className="block font-label text-label-sm text-on-surface-variant mb-0.5" data-design-text-token="label-sm">
+                  Present Address
+                </label>
+                <textarea
+                  rows={2}
+                  value={form.presentAddress}
+                  onChange={(e) => setForm((prev) => ({ ...prev, presentAddress: e.target.value }))}
+                  className="w-full rounded-DEFAULT border border-outline bg-surface px-gutter-sm py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </div>
+            </div>
+
+            <div className="mt-gutter-lg pt-gutter-sm space-y-gutter-sm">
+              <button
+                type="button"
+                onClick={() => setForm({ ...DEFAULT_DL_DATA })}
+                className="w-full rounded-full border border-outline bg-surface text-on-surface-variant py-gutter-xs font-label text-label-sm hover:bg-lavender-tint hover:text-primary transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-sm">Reset to Default</span>
+              </button>
+              <div className="flex items-center gap-gutter-md">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex-1 rounded-full bg-surface-muted text-on-surface py-gutter-sm font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSave(form)}
+                  className="flex-1 rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                >
+                  <span data-design-text-token="label-lg">Save Changes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function DrivingLicenseScreen() {
+      const [dlData, setDlData] = useState(() => loadDlData());
+      const [qrZoomed, setQrZoomed] = useState(false);
+      const [activeSheet, setActiveSheet] = useState(null);
+      const [sheetFeedback, setSheetFeedback] = useState(null);
+      const [showDlEditor, setShowDlEditor] = useState(false);
+
+      const rows = [
+        { label: "NAME", value: dlData.name },
+        { label: "License No.", value: dlData.licenseNo },
+        { label: "Authorization\nto Drive", value: dlData.authorization },
+        { label: "Date of Issue", value: dlData.dateOfIssue },
+        { label: "DOB", value: dlData.dob },
+        { label: "S/W/D", value: dlData.swd },
+        { label: "BLOOD GROUP", value: dlData.bloodGroup },
+        { label: "Date of Expiry", value: dlData.dateOfExpiry },
+        { label: "Permanent\nAddress", value: dlData.permanentAddress },
+        { label: "Present Address", value: dlData.presentAddress },
+      ];
+
+      return (
+        <div className="min-h-screen w-full flex justify-center bg-surface-muted">
+          <div className="w-full max-w-[430px] min-h-screen bg-surface flex flex-col justify-between shadow-lg overflow-x-hidden">
+            <div>
+              <header className="flex items-center justify-between px-page-margin py-gutter-md bg-surface">
+                <div className="flex items-center gap-gutter-md">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = "../digilocker_mobile_app/code.html";
+                    }}
+                    aria-label="Back to DigiLocker Home"
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-muted"
+                  >
+                    <span className="material-symbols-outlined text-headline-lg">arrow_back</span>
+                  </button>
+                  <h1 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                    Driving License
+                  </h1>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowDlEditor(true)}
+                  aria-label="Edit Driving License in Settings"
+                  className="w-9 h-9 rounded-full p-0.5 bg-success overflow-hidden shrink-0"
+                  title="Edit Details"
+                >
+                  {dlData.photoDataUrl ? (
+                    <img src={dlData.photoDataUrl} alt="Profile" className="w-full h-full rounded-full object-cover" />
+                  ) : (
+                    <UserAvatar className="w-full h-full" />
+                  )}
+                </button>
+              </header>
+
+              {/* Main Driving License Card */}
+              <div className="px-gutter-md pb-gutter-md">
+                <article className="rounded-lg bg-surface border border-outline-subtle aadhaar-shadow px-gutter-md py-gutter-md">
+                  <div className="flex items-center justify-between pb-gutter-xs border-b border-outline-subtle mb-gutter-sm">
+                    <div className="flex items-center justify-center pl-gutter-sm">
+                      <GovEmblem className="w-11 h-14" color="#2C2830" />
+                    </div>
+                    <h2 className="font-headline text-title-md text-on-surface flex-1 text-center pr-10" data-design-text-token="title-md">
+                      Driving License
+                    </h2>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {rows.map((row) => (
+                      <div key={row.label} className="grid grid-cols-[112px_12px_1fr] items-start text-left">
+                        <span className="font-label text-label-sm text-on-surface whitespace-pre-line leading-tight" data-design-text-token="label-sm">
+                          {row.label}
+                        </span>
+                        <span className="font-label text-label-sm text-on-surface leading-tight" data-design-text-token="label-sm">
+                          :
+                        </span>
+                        <span className="font-body text-body-sm text-on-surface leading-snug break-words" data-design-text-token="body-sm">
+                          {row.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="border-t border-outline-subtle my-gutter-md" />
+
+                  {/* QR Code & Holder Photo */}
+                  <div className="flex items-start justify-between gap-gutter-md px-gutter-md">
+                    <button
+                      type="button"
+                      onClick={() => setQrZoomed(true)}
+                      className="flex flex-col items-center gap-1 cursor-pointer group"
+                    >
+                      <QrCodeGraphic className="w-[90px] h-[90px] group-hover:opacity-90" seedText={dlData.licenseNo} />
+                      <span className="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+                        Tap to Zoom
+                      </span>
+                    </button>
+
+                    <DlHolderPhoto photoDataUrl={dlData.photoDataUrl} className="w-[78px] h-[94px]" />
+                  </div>
+
+                  {/* Powered by DigiLocker Pill */}
+                  <div className="mt-gutter-md flex justify-center">
+                    <div className="inline-flex items-center rounded-full bg-primary-light pr-gutter-lg pl-0.5 py-0.5 gap-gutter-sm shadow-sm">
+                      <div className="w-10 h-10 rounded-full bg-surface ring-2 ring-primary-light flex items-center justify-center">
+                        <DigiLockerLogo className="w-7 h-7" variant="purple" />
+                      </div>
+                      <div className="text-left leading-tight py-0.5">
+                        <p className="font-body text-body-sm text-on-primary leading-none" data-design-text-token="body-sm">
+                          Powered by
+                        </p>
+                        <p className="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">
+                          DigiLocker
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            {/* Bottom Card Actions Bar */}
+            <footer className="border-t border-outline-subtle bg-surface px-gutter-xl py-gutter-sm flex items-center justify-around">
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetFeedback(null);
+                  setActiveSheet("download");
+                }}
+                aria-label="Save Document"
+                className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+              >
+                <span className="material-symbols-outlined text-headline-md">cloud_download</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetFeedback(null);
+                  setActiveSheet("share");
+                }}
+                aria-label="Share Document"
+                className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+              >
+                <span className="material-symbols-outlined text-headline-md">share</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowDlEditor(true)}
+                aria-label="Edit Driving License Details"
+                className="p-2 rounded-full text-on-surface hover:bg-surface-muted"
+              >
+                <span className="material-symbols-outlined text-headline-md">view_agenda</span>
+              </button>
+            </footer>
+
+            {/* Bottom Navigation: continue the flow to Search / Menu */}
+            <nav
+              aria-label="Primary Navigation"
+              className="sticky bottom-0 w-full bg-surface border-t border-outline-subtle z-40 px-gutter-sm py-gutter-sm flex items-center justify-around"
+              style={{ boxShadow: "0 -2px 10px rgba(0,0,0,0.06)" }}
+            >
+              {[
+                { id: "home", label: "Home", icon: "cloud_done", href: "../digilocker_mobile_app/code.html" },
+                { id: "search", label: "Search", icon: "search", href: "../digilocker_search_documents/code.html" },
+                { id: "issued", label: "Issued", icon: "workspace_premium", href: "../digilocker_mobile_app/code.html" },
+                { id: "menu", label: "Menu", icon: "person", href: "../digilocker_profile_settings/code.html" },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => (window.location.href = item.href)}
+                  className={`flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1 rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
+                    item.id === "issued" ? "text-primary" : "text-nav-inactive hover:text-on-surface"
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-headline-lg"
+                    style={item.id === "issued" ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  <span className={`font-label text-label-sm ${item.id === "issued" ? "text-primary" : "text-nav-inactive"}`}>
+                    {item.label}
+                  </span>
+                </button>
+              ))}
+            </nav>
+
+            {/* QR Zoom Modal */}
+            {qrZoomed && (
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/50 px-gutter-xl"
+                onClick={() => setQrZoomed(false)}
+              >
+                <div
+                  className="rounded-lg bg-surface p-gutter-xl flex flex-col items-center gap-gutter-md shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <QrCodeGraphic className="w-56 h-56" />
+                  <p className="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                    {dlData.licenseNo}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setQrZoomed(false)}
+                    className="rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-xs font-label text-label-lg"
+                  >
+                    <span data-design-text-token="label-lg">Close</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Interactive Download / Share / Back Sheet */}
+            {activeSheet && (
+              <div
+                className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+                onClick={() => setActiveSheet(null)}
+              >
+                <div
+                  className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-start justify-between gap-gutter-md mb-gutter-md">
+                    <div>
+                      <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                        {activeSheet === "download"
+                          ? "Save Driving License"
+                          : activeSheet === "share"
+                          ? "Share Driving License"
+                          : "Driving License"}
+                      </h4>
+                      <p className="font-body text-body-sm text-on-surface-variant mt-0.5" data-design-text-token="body-sm">
+                        {dlData.name} • {dlData.licenseNo}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSheet(null)}
+                      aria-label="Close sheet"
+                      className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                    >
+                      <span className="material-symbols-outlined text-title-md">close</span>
+                    </button>
+                  </div>
+
+                  {activeSheet === "download" ? (
+                    <div className="space-y-gutter-sm mb-gutter-lg">
+                      {[
+                        { id: "issued", label: "Save to Issued Documents", sub: "Keep synced in your DigiLocker wallet", icon: "workspace_premium" },
+                        { id: "pdf", label: "Generate Verified PDF Copy", sub: "Digitally signed under IT Act, 2000", icon: "picture_as_pdf" },
+                        { id: "xml", label: "Save Signed XML Record", sub: "Machine-readable verification file", icon: "code" },
+                      ].map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setSheetFeedback(`${opt.label} is ready in your DigiLocker account.`)}
+                          className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                        >
+                          <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                            {opt.icon}
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                              {opt.label}
+                            </p>
+                            <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                              {opt.sub}
+                            </p>
+                          </div>
+                          <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : activeSheet === "share" ? (
+                    <div className="space-y-gutter-sm mb-gutter-lg">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try {
+                            if (navigator.clipboard && navigator.clipboard.writeText) {
+                              navigator.clipboard.writeText(`https://digilocker.gov.in/verify/dl/${encodeURIComponent(dlData.licenseNo)}`);
+                            }
+                          } catch (e) {}
+                          setSheetFeedback("Verification link copied to clipboard.");
+                        }}
+                        className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                      >
+                        <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                          link
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                            Copy Verification Link
+                          </p>
+                          <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                            Share a time-limited verified link
+                          </p>
+                        </div>
+                        <span className="material-symbols-outlined text-on-surface-variant">content_copy</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setSheetFeedback("Consent request prepared for verified Driving License sharing.")}
+                        className="w-full rounded-md border border-outline-subtle bg-surface-subtle hover:bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-md text-left transition-colors duration-state-change"
+                      >
+                        <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                          verified_user
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                            Share with Requester Consent
+                          </p>
+                          <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                            Authorize a verifier to view this license
+                          </p>
+                        </div>
+                        <span className="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+                      In the main DigiLocker Mobile App, tapping Back returns to the Home or Issued Documents view.
+                    </p>
+                  )}
+
+                  {sheetFeedback && (
+                    <div className="mb-gutter-md rounded-md bg-lavender-tint px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                      <span className="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+                      <p className="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+                        {sheetFeedback}
+                      </p>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveSheet(null)}
+                    className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                  >
+                    <span data-design-text-token="label-lg">Done</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Driving License Editor Modal */}
+            {showDlEditor && (
+              <DrivingLicenseEditorModal
+                dlData={dlData}
+                onClose={() => setShowDlEditor(false)}
+                onSave={(updated) => {
+                  setDlData(updated);
+                  saveDlData(updated);
+                  setShowDlEditor(false);
+                }}
+              />
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<DrivingLicenseScreen />);
+  </script>
+
+
+</body></html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DigiLocker — Search Documents</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5F259F',
+        'on-primary': '#FFFFFF',
+        'primary-deep': '#470085',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#7841B9',
+        'on-primary-light': '#FFFFFF',
+        'lavender-tint': '#F2ECFA',
+        'on-lavender-tint': '#1E1A22',
+        'lavender-track': '#9E77D0',
+        'umang': '#C94400',
+        'on-umang': '#FFFFFF',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1A22',
+        'surface-muted': '#F4F5F8',
+        'on-surface-muted': '#1E1A22',
+        'surface-subtle': '#F9FAFC',
+        'on-surface-variant': '#5C5B66',
+        'outline': '#E2E4EA',
+        'outline-subtle': '#EEEFF3',
+        'nav-inactive': '#6E707A',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'warning': '#B06000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+        'nav-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Libre Franklin"', 'sans-serif'],
+        'headline': ['"Libre Franklin"', 'sans-serif'],
+        'title': ['"Libre Franklin"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'splash-exit': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'splash-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'splash-exit': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E8E0EB;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .header-gradient {
+      background: linear-gradient(180deg, #5F259F 0%, #4E188C 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 2px 8px rgba(30, 26, 34, 0.06);
+    }
+    .nav-shadow {
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-body text-on-surface antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+    function DigiLockerLogo({ className = "w-7 h-7" }) {
+      return (
+        <svg viewBox="0 0 80 80" className={className} fill="none" aria-hidden="true">
+          <path
+            d="M58.5 34.5C57.1 24.4 48.5 16.5 38 16.5C29.4 16.5 22 21.8 18.9 29.4C11.6 30.5 6 36.8 6 44.5C6 53 12.9 60 21.5 60H57.5C65 60 71 53.9 71 46.5C71 39.8 65.5 34.7 58.5 34.5Z"
+            fill="#FFFFFF"
+          />
+          <rect x="27" y="29" width="22" height="24" rx="3" fill="#5F259F" />
+          <rect x="31" y="39" width="14" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <rect x="31" y="44" width="10" height="2.2" rx="1.1" fill="#FFFFFF" />
+          <circle cx="34.5" cy="34.5" r="2.2" fill="#FFFFFF" />
+        </svg>
+      );
+    }
+
+    function BottomNav({ activeTab = "search", onSelectTab }) {
+      const navItems = [
+        { id: "home", label: "Home", icon: "cloud_done" },
+        { id: "search", label: "Search", icon: "search" },
+        { id: "issued", label: "Issued", icon: "workspace_premium" },
+        { id: "menu", label: "Menu", icon: "person" },
+      ];
+
+      return (
+        <nav
+          aria-label="Primary Navigation"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-subtle nav-shadow z-40 px-gutter-sm py-gutter-sm flex items-center justify-between"
+        >
+          <div className="flex flex-1 items-center justify-around">
+            {navItems.map((item) => {
+              const isActive = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1 rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
+                    isActive ? "text-primary" : "text-nav-inactive hover:text-on-surface"
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-headline-lg"
+                    style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                  <span
+                    className={`font-label text-label-sm ${isActive ? "text-primary" : "text-nav-inactive"}`}
+                    data-design-text-token="label-sm"
+                  >
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelectTab("umang")}
+            className="ml-gutter-xs rounded-DEFAULT bg-umang text-on-umang px-gutter-md py-gutter-sm font-label text-label-sm shrink-0 transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95"
+          >
+            <span data-design-text-token="label-sm">UMANG</span>
+          </button>
+        </nav>
+      );
+    }
+
+    const FILTER_CHIPS = [
+      "All",
+      "Central Govt",
+      "State Govt",
+      "Education",
+      "Transport",
+      "Banking & Tax",
+      "Health",
+    ];
+
+    const CATEGORIES = [
+      { id: "Central Govt", title: "Central Govt", count: "42 Issuers", icon: "account_balance" },
+      { id: "State Govt", title: "State Govt", count: "36 States & UTs", icon: "location_city" },
+      { id: "Education", title: "Education", count: "180+ Boards", icon: "school" },
+      { id: "Transport", title: "Transport", count: "Vahan & Sarathi", icon: "directions_car" },
+      { id: "Banking & Tax", title: "Banking & Tax", count: "PAN & ITR", icon: "payments" },
+      { id: "Health", title: "Health & ABHA", count: "NHA & CoWIN", icon: "health_and_safety" },
+    ];
+
+    const DOCUMENTS = [
+      {
+        id: "aadhaar",
+        title: "Aadhaar Card",
+        issuer: "Unique Identification Authority of India (UIDAI)",
+        category: "Central Govt",
+        icon: "badge",
+      },
+      {
+        id: "pan",
+        title: "PAN Verification Record",
+        issuer: "Income Tax Department, Govt. of India",
+        category: "Banking & Tax",
+        icon: "credit_card",
+      },
+      {
+        id: "dl",
+        title: "Driving Licence",
+        issuer: "Ministry of Road Transport & Highways",
+        category: "Transport",
+        icon: "directions_car",
+      },
+      {
+        id: "rc",
+        title: "Registration of Vehicles (RC)",
+        issuer: "Ministry of Road Transport & Highways",
+        category: "Transport",
+        icon: "two_wheeler",
+      },
+      {
+        id: "cbse",
+        title: "Class X & XII Marksheet",
+        issuer: "Central Board of Secondary Education (CBSE)",
+        category: "Education",
+        icon: "school",
+      },
+      {
+        id: "abha",
+        title: "ABHA Health Account Card",
+        issuer: "National Health Authority (NHA)",
+        category: "Health",
+        icon: "medical_information",
+      },
+      {
+        id: "ration",
+        title: "Digital Ration Card",
+        issuer: "Department of Food & Civil Supplies",
+        category: "State Govt",
+        icon: "receipt_long",
+      },
+      {
+        id: "domicile",
+        title: "Domicile / Residence Certificate",
+        issuer: "State e-District Portal",
+        category: "State Govt",
+        icon: "home_work",
+      },
+    ];
+
+    function SearchDocumentsScreen() {
+      const [query, setQuery] = useState("");
+      const [selectedFilter, setSelectedFilter] = useState("All");
+      const [selectedDoc, setSelectedDoc] = useState(null);
+      const [navNotice, setNavNotice] = useState(null);
+
+      const filteredDocuments = useMemo(() => {
+        return DOCUMENTS.filter((doc) => {
+          const matchesFilter = selectedFilter === "All" || doc.category === selectedFilter;
+          const q = query.trim().toLowerCase();
+          const matchesQuery =
+            !q ||
+            doc.title.toLowerCase().includes(q) ||
+            doc.issuer.toLowerCase().includes(q) ||
+            doc.category.toLowerCase().includes(q);
+          return matchesFilter && matchesQuery;
+        });
+      }, [query, selectedFilter]);
+
+      return (
+        <div className="min-h-screen w-full flex justify-center bg-surface-muted">
+          <div className="w-full max-w-[430px] min-h-screen bg-surface-subtle relative shadow-lg overflow-x-hidden">
+            <main className="pb-24">
+              {/* Top Purple Header + Search Input */}
+              <div className="header-gradient rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-lg text-on-primary">
+                <header className="flex items-center gap-gutter-sm mb-gutter-md">
+                  <DigiLockerLogo className="w-7 h-7" />
+                  <h1 className="font-headline text-headline-lg text-on-primary" data-design-text-token="headline-lg">
+                    Search Documents
+                  </h1>
+                </header>
+
+                <div className="relative flex items-center">
+                  <span
+                    className="material-symbols-outlined text-headline-md text-on-surface-variant absolute left-3 pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    search
+                  </span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search Aadhaar, PAN, Driving Licence..."
+                    aria-label="Search documents and issuers"
+                    className="w-full rounded-DEFAULT bg-surface text-on-surface pl-10 pr-9 py-gutter-sm font-body text-body-md border-0 focus:ring-2 focus:ring-lavender-track"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery("")}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 w-6 h-6 rounded-full bg-surface-muted flex items-center justify-center text-on-surface-variant hover:text-on-surface"
+                    >
+                      <span className="material-symbols-outlined text-body-md">close</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Filter Chips */}
+              <section className="pt-gutter-md px-page-margin" aria-label="Document filters">
+                <div className="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-1">
+                  {FILTER_CHIPS.map((chip) => {
+                    const active = selectedFilter === chip;
+                    return (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => setSelectedFilter(chip)}
+                        className={`shrink-0 rounded-full px-gutter-md py-1.5 font-label text-label-sm transition-colors duration-state-change ease-state-change ${
+                          active
+                            ? "bg-primary text-on-primary"
+                            : "bg-surface text-on-surface-variant border border-outline-subtle hover:bg-lavender-tint"
+                        }`}
+                      >
+                        <span data-design-text-token="label-sm">{chip}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Categories Grid */}
+              <section className="px-page-margin pt-gutter-lg">
+                <div className="flex items-center justify-between mb-gutter-sm">
+                  <h2 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                    Browse by Category
+                  </h2>
+                  {selectedFilter !== "All" && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFilter("All")}
+                      className="font-label text-label-sm text-primary hover:underline"
+                    >
+                      <span data-design-text-token="label-sm">Reset Filter</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-2 gap-gutter-md items-stretch">
+                  {CATEGORIES.map((cat) => {
+                    const isSelected = selectedFilter === cat.id;
+                    return (
+                      <div
+                        key={cat.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setSelectedFilter(isSelected ? "All" : cat.id)}
+                        onKeyDown={(e) => e.key === "Enter" && setSelectedFilter(isSelected ? "All" : cat.id)}
+                        data-component-id="card-interactive-2"
+                        data-component-type="card"
+                        data-component-variant="interactive"
+                        className={`rounded-md p-gutter-md flex items-center gap-gutter-sm card-shadow cursor-pointer transition-colors duration-state-change ease-state-change ${
+                          isSelected
+                            ? "bg-lavender-tint border border-primary"
+                            : "bg-surface border border-outline-subtle hover:bg-lavender-tint"
+                        }`}
+                      >
+                        <div className="w-10 h-10 rounded-md bg-lavender-tint flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                            {cat.icon}
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-label text-label-lg text-on-surface leading-tight" data-design-text-token="label-lg">
+                            {cat.title}
+                          </p>
+                          <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                            {cat.count}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* Filtered Documents & Issuers List */}
+              <section className="px-page-margin pt-section pb-gutter-lg">
+                <div className="flex items-center justify-between mb-gutter-sm">
+                  <h2 className="font-headline text-title-md text-on-surface" data-design-text-token="title-md">
+                    {selectedFilter === "All" ? "Popular Documents" : `${selectedFilter} Documents`}
+                  </h2>
+                  <span className="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+                    {filteredDocuments.length} results
+                  </span>
+                </div>
+
+                {filteredDocuments.length === 0 ? (
+                  <div className="rounded-lg bg-surface p-gutter-xl text-center card-shadow border border-outline-subtle">
+                    <span className="material-symbols-outlined text-display-lg-mobile text-on-surface-variant mb-gutter-xs">
+                      search_off
+                    </span>
+                    <p className="font-title text-title-md text-on-surface mb-1" data-design-text-token="title-md">
+                      No matching documents
+                    </p>
+                    <p className="font-body text-body-sm text-on-surface-variant mb-gutter-md" data-design-text-token="body-sm">
+                      Try clearing your search or switching the category filter.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setSelectedFilter("All");
+                      }}
+                      className="rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm"
+                    >
+                      <span data-design-text-token="label-sm">Show All Documents</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-gutter-sm">
+                    {filteredDocuments.map((doc) => (
+                      <div
+                        key={doc.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setSelectedDoc(doc)}
+                        onKeyDown={(e) => e.key === "Enter" && setSelectedDoc(doc)}
+                        className="rounded-md bg-surface p-gutter-md card-shadow border border-outline-subtle flex items-center justify-between gap-gutter-md cursor-pointer hover:bg-lavender-tint transition-colors duration-state-change"
+                      >
+                        <div className="flex items-center gap-gutter-md min-w-0">
+                          <div className="w-10 h-10 rounded-md bg-surface-muted flex items-center justify-center shrink-0">
+                            <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                              {doc.icon}
+                            </span>
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-label text-label-lg text-on-surface leading-snug" data-design-text-token="label-lg">
+                              {doc.title}
+                            </p>
+                            <p className="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">
+                              {doc.issuer}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="material-symbols-outlined text-primary shrink-0">chevron_right</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </main>
+
+            <BottomNav
+              activeTab="search"
+              onSelectTab={(tab) => {
+                if (tab === "home" || tab === "issued") {
+                  window.location.href = "../digilocker_mobile_app/code.html";
+                } else if (tab === "menu") {
+                  window.location.href = "../digilocker_profile_settings/code.html";
+                } else if (tab !== "search") {
+                  setNavNotice({
+                    title: `${tab.charAt(0).toUpperCase() + tab.slice(1)} Tab`,
+                    body: `Switch to the ${tab} screen in the DigiLocker app flow.`,
+                  });
+                }
+              }}
+            />
+
+            {/* Fetch Document Preview Modal */}
+            {selectedDoc && (
+              <div
+                className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+                onClick={() => setSelectedDoc(null)}
+              >
+                <div
+                  className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-start justify-between gap-gutter-md mb-gutter-sm">
+                    <div>
+                      <span className="inline-block rounded-full bg-lavender-tint text-primary px-gutter-sm py-0.5 font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">
+                        {selectedDoc.category}
+                      </span>
+                      <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                        {selectedDoc.title}
+                      </h4>
+                      <p className="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                        {selectedDoc.issuer}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDoc(null)}
+                      aria-label="Close dialog"
+                      className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                    >
+                      <span className="material-symbols-outlined text-title-md">close</span>
+                    </button>
+                  </div>
+                  <p className="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+                    Fetch your verified {selectedDoc.title} directly from {selectedDoc.issuer} using your Aadhaar-linked DigiLocker account.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedDoc(null)}
+                    className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                  >
+                    <span data-design-text-token="label-lg">Get Document</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Navigation Notice Modal */}
+            {navNotice && (
+              <div
+                className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40"
+                onClick={() => setNavNotice(null)}
+              >
+                <div
+                  className="w-full max-w-[430px] rounded-t-xl bg-surface p-gutter-xl shadow-xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-start justify-between gap-gutter-md mb-gutter-sm">
+                    <h4 className="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                      {navNotice.title}
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => setNavNotice(null)}
+                      aria-label="Close dialog"
+                      className="w-8 h-8 rounded-full bg-surface-muted flex items-center justify-center text-on-surface hover:bg-lavender-tint"
+                    >
+                      <span className="material-symbols-outlined text-title-md">close</span>
+                    </button>
+                  </div>
+                  <p className="font-body text-body-md text-on-surface-variant mb-gutter-lg" data-design-text-token="body-md">
+                    {navNotice.body}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setNavNotice(null)}
+                    className="w-full rounded-full bg-primary text-on-primary py-gutter-sm font-label text-label-lg hover:bg-primary-deep"
+                  >
+                    <span data-design-text-token="label-lg">Done</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<SearchDocumentsScreen />);
+  </script>
+
+
+</body></html>
