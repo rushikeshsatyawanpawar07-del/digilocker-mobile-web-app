@@ -92,7 +92,7 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -500,16 +500,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </h2>
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {rows.map((row) => (
-                      <div key={row.label} className="grid grid-cols-[112px_12px_1fr] items-start text-left">
-                        <span className="font-label text-label-sm text-on-surface whitespace-pre-line leading-tight" data-design-text-token="label-sm">
+                      <div key={row.label} className="grid grid-cols-[116px_12px_1fr] items-start text-left">
+                        <span className="font-label text-label-lg font-bold text-on-surface whitespace-pre-line leading-tight" data-design-text-token="label-lg">
                           {row.label}
                         </span>
-                        <span className="font-label text-label-sm text-on-surface leading-tight" data-design-text-token="label-sm">
+                        <span className="font-label text-label-lg font-bold text-on-surface leading-tight" data-design-text-token="label-lg">
                           :
                         </span>
-                        <span className="font-body text-body-sm text-on-surface leading-snug break-words" data-design-text-token="body-sm">
+                        <span className="font-body text-body-md font-medium text-on-surface leading-snug break-words" data-design-text-token="body-md">
                           {row.value}
                         </span>
                       </div>
@@ -535,16 +535,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
 
                   {/* Powered by DigiLocker Pill */}
-                  <div className="mt-gutter-md flex justify-center">
-                    <div className="inline-flex items-center rounded-full bg-primary-light pr-gutter-lg pl-0.5 py-0.5 gap-gutter-sm shadow-sm">
-                      <div className="w-10 h-10 rounded-full bg-surface ring-2 ring-primary-light flex items-center justify-center">
-                        <DigiLockerLogo className="w-7 h-7" variant="purple" />
+                  <div className="mt-gutter-lg flex justify-center">
+                    <div className="inline-flex items-center rounded-full bg-primary-light pr-gutter-xl pl-1 py-1 gap-gutter-md shadow-sm">
+                      <div className="w-14 h-14 rounded-full bg-surface ring-2 ring-primary-light flex items-center justify-center">
+                        <DigiLockerLogo className="w-10 h-10" variant="purple" />
                       </div>
-                      <div className="text-left leading-tight py-0.5">
-                        <p className="font-body text-body-sm text-on-primary leading-none" data-design-text-token="body-sm">
+                      <div className="text-left leading-tight py-0.5 pr-2">
+                        <p className="font-body text-body-md text-on-primary leading-none font-medium" data-design-text-token="body-md">
                           Powered by
                         </p>
-                        <p className="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">
+                        <p className="font-headline text-headline-md text-on-primary leading-tight" data-design-text-token="headline-md">
                           DigiLocker
                         </p>
                       </div>
@@ -587,40 +587,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span className="material-symbols-outlined text-headline-md">view_agenda</span>
               </button>
             </footer>
-
-            {/* Bottom Navigation: continue the flow to Search / Menu */}
-            <nav
-              aria-label="Primary Navigation"
-              className="sticky bottom-0 w-full bg-surface border-t border-outline-subtle z-40 px-gutter-sm py-gutter-sm flex items-center justify-around"
-              style={{ boxShadow: "0 -2px 10px rgba(0,0,0,0.06)" }}
-            >
-              {[
-                { id: "home", label: "Home", icon: "cloud_done", href: "../digilocker_mobile_app/code.html" },
-                { id: "search", label: "Search", icon: "search", href: "../digilocker_search_documents/code.html" },
-                { id: "issued", label: "Issued", icon: "workspace_premium", href: "../digilocker_mobile_app/code.html" },
-                { id: "menu", label: "Menu", icon: "person", href: "../digilocker_profile_settings/code.html" },
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => (window.location.href = item.href)}
-                  className={`flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1 rounded-DEFAULT transition-colors duration-state-change ease-state-change ${
-                    item.id === "issued" ? "text-primary" : "text-nav-inactive hover:text-on-surface"
-                  }`}
-                >
-                  <span
-                    className="material-symbols-outlined text-headline-lg"
-                    style={item.id === "issued" ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                    aria-hidden="true"
-                  >
-                    {item.icon}
-                  </span>
-                  <span className={`font-label text-label-sm ${item.id === "issued" ? "text-primary" : "text-nav-inactive"}`}>
-                    {item.label}
-                  </span>
-                </button>
-              ))}
-            </nav>
 
             {/* QR Zoom Modal */}
             {qrZoomed && (
