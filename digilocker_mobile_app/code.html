@@ -114,7 +114,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #E8E0EB;
+      /* Match the splash gradient so the first paint blends seamlessly
+         with the PWA launch screen and the splash loader */
+      background: linear-gradient(180deg, #7841B9 0%, #5F259F 52%, #470085 100%);
       -webkit-tap-highlight-color: transparent;
     }
     .splash-gradient {
@@ -396,7 +398,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           {/* Center Logo, Brand Text & Loading Bar */}
           <div className="flex flex-col items-center w-full max-w-xs">
-            <DigiLockerLogo className="w-24 h-24 mb-gutter-sm" variant="white" />
+            <img
+              src="../logo-white.png"
+              alt="DigiLocker"
+              aria-hidden="true"
+              className="w-24 h-24 mb-gutter-sm object-contain"
+            />
             <h1
               className="font-display text-display-lg-mobile text-on-primary tracking-tight mb-gutter-xl"
               data-design-text-token="display-lg-mobile"
@@ -1749,6 +1756,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     /* =========================================================
+       3.5 Showcase-only Location Permission Dialog
+       Appears after the splash loader. CANCEL / ENABLE are
+       intentionally non-functional (showcase only).
+       ========================================================= */
+    function LocationPermissionDialog({ open, onClose }) {
+      if (!open) return null;
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-6" onClick={onClose}>
+          <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
+          <div
+            role="alertdialog"
+            aria-labelledby="location-perm-title"
+            aria-describedby="location-perm-desc"
+            className="relative w-full max-w-[368px] rounded-sm bg-surface px-6 pt-6 pb-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3
+              id="location-perm-title"
+              className="font-headline text-headline-lg text-on-surface"
+              data-design-text-token="headline-lg"
+            >
+              Enable Location Services
+            </h3>
+            <p
+              id="location-perm-desc"
+              className="mt-gutter-md font-body text-body-md leading-relaxed text-on-surface/85"
+              data-design-text-token="body-md"
+            >
+              Location services are disabled. Please enable GPS to use location-based features.
+            </p>
+            {/* Showcase only — buttons intentionally do nothing */}
+            <div className="mt-gutter-lg flex justify-end gap-gutter-xl">
+              <button
+                type="button"
+                className="font-label text-title-md font-bold uppercase tracking-wide text-primary px-2 py-2.5"
+                data-design-text-token="title-md"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="font-label text-title-md font-bold uppercase tracking-wide text-primary px-2 py-2.5"
+                data-design-text-token="title-md"
+              >
+                Enable
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    /* =========================================================
        4. Main App Shell & Interactive Modal Sheet
        ========================================================= */
     function DigiLockerApp() {
@@ -1760,6 +1820,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const [dlLoading, setDlLoading] = useState(false);
       const [activeSubView, setActiveSubView] = useState(null);
       const [showDlEditor, setShowDlEditor] = useState(false);
+      const [showLocationDialog, setShowLocationDialog] = useState(false);
 
       useEffect(() => {
         const fadeTimer = setTimeout(() => setFadingSplash(true), 2200);
@@ -1769,6 +1830,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           clearTimeout(hideTimer);
         };
       }, []);
+
+      /* Showcase location permission popup opens right after the splash loader */
+      useEffect(() => {
+        if (showSplash) return;
+        const timer = setTimeout(() => setShowLocationDialog(true), 350);
+        return () => clearTimeout(timer);
+      }, [showSplash]);
 
       const skipSplash = () => {
         setFadingSplash(true);
@@ -2234,6 +2302,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </div>
             )}
+
+            {/* Showcase Location Permission Popup (after splash loader) */}
+            <LocationPermissionDialog
+              open={showLocationDialog}
+              onClose={() => setShowLocationDialog(false)}
+            />
           </div>
         </div>
       );

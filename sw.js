@@ -1,11 +1,12 @@
 /* DigiLocker service worker — offline caching */
-const CACHE = "digilocker-v3";
+const CACHE = "digilocker-v4";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./logo.png",
+  "./logo-white.png",
   "./emblem.png",
   "./emblem-lions.png",
   "./emblem-lions-white.png",
