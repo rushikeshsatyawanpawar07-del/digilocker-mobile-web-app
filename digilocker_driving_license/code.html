@@ -188,68 +188,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function GovEmblem({ className = "w-10 h-12", color = "#2C2830" }) {
+      const src = color === "#FFFFFF" ? "../emblem-lions-white.png" : "../emblem.png";
       return (
-        <svg viewBox="0 0 80 100" className={className} fill="none" aria-label="Satyamev Jayate National Emblem">
-          {/* Center Lion */}
-          <path
-            d="M40 6C36.5 6 34 8.5 34 12.2C34 14.5 35 16.5 36.2 17.8L34.5 22.5C33.5 25 34.5 28 36 30L35.5 42H44.5L44 30C45.5 28 46.5 25 45.5 22.5L43.8 17.8C45 16.5 46 14.5 46 12.2C46 8.5 43.5 6 40 6Z"
-            fill={color}
-          />
-          {/* Center Lion Face Details */}
-          <circle cx="38" cy="11.5" r="0.9" fill="#FFFFFF" />
-          <circle cx="42" cy="11.5" r="0.9" fill="#FFFFFF" />
-          <path d="M37.5 14.5C38.5 15.5 41.5 15.5 42.5 14.5" stroke="#FFFFFF" strokeWidth="0.9" strokeLinecap="round" />
-          {/* Left Lion */}
-          <path
-            d="M27.5 11.5C24 11.5 21.5 14 21.5 17.5C21.5 19.8 22.8 21.8 24.5 22.8L23.5 28C22.5 31 23.5 34 25.5 35.5L26 42H33.5L33 24C33 17 31 11.5 27.5 11.5Z"
-            fill={color}
-          />
-          <circle cx="25.5" cy="16.5" r="0.8" fill="#FFFFFF" />
-          <path d="M23.5 19.5H27.5" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
-          {/* Right Lion */}
-          <path
-            d="M52.5 11.5C56 11.5 58.5 14 58.5 17.5C58.5 19.8 57.2 21.8 55.5 22.8L56.5 28C57.5 31 56.5 34 54.5 35.5L54 42H46.5L47 24C47 17 49 11.5 52.5 11.5Z"
-            fill={color}
-          />
-          <circle cx="54.5" cy="16.5" r="0.8" fill="#FFFFFF" />
-          <path d="M52.5 19.5H56.5" stroke="#FFFFFF" strokeWidth="0.8" strokeLinecap="round" />
-          {/* Mane Fluting */}
-          <path d="M36.5 21H43.5M36 25H44M36.5 29H43.5" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.55" />
-          <path d="M25.5 26H31.5M26 30H31.5" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.55" />
-          <path d="M48.5 26H54.5M48.5 30H54" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.55" />
-
-          {/* Abacus Bar */}
-          <rect x="21" y="43.5" width="38" height="3" rx="1" fill={color} />
-          <rect x="22" y="47" width="36" height="12" rx="1" fill="#FFFFFF" stroke={color} strokeWidth="1.6" />
-
-          {/* Ashoka Chakra in Center of Abacus */}
-          <circle cx="40" cy="53" r="4.5" stroke={color} strokeWidth="1.2" />
-          <circle cx="40" cy="53" r="1" fill={color} />
-          <path d="M40 48.5V57.5M35.5 53H44.5M36.8 49.8L43.2 56.2M43.2 49.8L36.8 56.2" stroke={color} strokeWidth="0.7" />
-
-          {/* Bull (left) and Horse (right) silhouettes on Abacus */}
-          <path d="M25 55.5C25 52.8 27 51 29.5 51C31 51 32 52 32.5 53.5V56.5H25V55.5Z" fill={color} />
-          <path d="M47.5 53.5C48 52 49 51 50.5 51C53 51 55 52.8 55 55.5V56.5H47.5V53.5Z" fill={color} />
-
-          {/* Inverted Bell Lotus Base */}
-          <rect x="22" y="60.5" width="36" height="2.4" rx="1" fill={color} />
-          <path d="M24 63.5H56L52 72.5H28L24 63.5Z" fill={color} />
-          <path d="M29 64.5V71.5M34.5 64.5V71.5M40 64.5V71.5M45.5 64.5V71.5M51 64.5V71.5" stroke="#FFFFFF" strokeWidth="0.9" opacity="0.6" />
-          <rect x="25" y="73.5" width="30" height="2.5" rx="1" fill={color} />
-
-          {/* Satyamev Jayate */}
-          <text
-            x="40"
-            y="87"
-            textAnchor="middle"
-            fill={color}
-            fontSize="9"
-            fontWeight="700"
-            fontFamily="sans-serif"
-          >
-            सत्यमेव जयते
-          </text>
-        </svg>
+        <img
+          src={src}
+          alt="Satyamev Jayate"
+          aria-hidden="true"
+          className={`${className} object-contain`}
+        />
       );
     }
 
