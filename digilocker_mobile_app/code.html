@@ -1786,10 +1786,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             >
               Location services are disabled. Please enable GPS to use location-based features.
             </p>
-            {/* Showcase only — buttons intentionally do nothing */}
+            {/* Buttons close the showcase dialog */}
             <div className="mt-gutter-lg flex justify-end gap-gutter-xl">
               <button
                 type="button"
+                onClick={onClose}
                 className="font-label text-title-md font-bold uppercase tracking-wide text-primary px-2 py-2.5"
                 data-design-text-token="title-md"
               >
@@ -1797,6 +1798,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </button>
               <button
                 type="button"
+                onClick={onClose}
                 className="font-label text-title-md font-bold uppercase tracking-wide text-primary px-2 py-2.5"
                 data-design-text-token="title-md"
               >
