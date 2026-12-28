@@ -1814,7 +1814,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
        4. Main App Shell & Interactive Modal Sheet
        ========================================================= */
     function DigiLockerApp() {
-      const [showSplash, setShowSplash] = useState(true);
+      /* Intro (splash + location popup) runs only on the first open of the app session */
+      const [firstVisit] = useState(() => {
+        try {
+          return !window.sessionStorage.getItem("dl_intro_done");
+        } catch (e) {
+          return true;
+        }
+      });
+      const [showSplash, setShowSplash] = useState(firstVisit);
       const [fadingSplash, setFadingSplash] = useState(false);
       const [activeTab, setActiveTab] = useState("home");
       const [modalInfo, setModalInfo] = useState(null);
@@ -1833,9 +1841,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
       }, []);
 
-      /* Showcase location permission popup opens right after the splash loader */
+      /* Mark the intro as done and open the showcase location popup once,
+         right after the splash — never again on back-navigation */
       useEffect(() => {
         if (showSplash) return;
+        try {
+          window.sessionStorage.setItem("dl_intro_done", "1");
+          if (!firstVisit || window.sessionStorage.getItem("dl_dialog_done")) return;
+          window.sessionStorage.setItem("dl_dialog_done", "1");
+        } catch (e) {
+          if (!firstVisit) return;
+        }
         const timer = setTimeout(() => setShowLocationDialog(true), 350);
         return () => clearTimeout(timer);
       }, [showSplash]);
