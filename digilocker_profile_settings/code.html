@@ -290,6 +290,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } catch (e) {}
     }
 
+    function loadDocImage(key) {
+      try {
+        return window.localStorage.getItem("dl_doc_img_" + key) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveDocImage(key, dataUrl) {
+      try {
+        window.localStorage.setItem("dl_doc_img_" + key, dataUrl);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function removeDocImage(key) {
+      try {
+        window.localStorage.removeItem("dl_doc_img_" + key);
+      } catch (e) {}
+    }
+
+    /* Downscale uploads so large camera photos fit in localStorage */
+    function processDocImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onerror = () => callback(new Error("Could not read the file"));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => callback(new Error("Not a valid image"));
+        img.onload = () => {
+          try {
+            const maxDim = 1000;
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            if (w > maxDim || h > maxDim) {
+              const scale = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            callback(null, canvas.toDataURL("image/jpeg", 0.8));
+          } catch (err) {
+            callback(err);
+          }
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
     function DlHolderPhoto({ photoDataUrl, className = "w-16 h-20" }) {
       if (photoDataUrl) {
         return (
@@ -452,6 +509,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const [modalMessage, setModalMessage] = useState(null);
       const [dlData, setDlData] = useState(() => loadDlData());
       const [showDlEditor, setShowDlEditor] = useState(false);
+      const [docImages, setDocImages] = useState(() => ({
+        aadhaar: loadDocImage("aadhaar"),
+        pan: loadDocImage("pan"),
+      }));
+      const [docImageError, setDocImageError] = useState(null);
 
       if (loggedOut) {
         return (
@@ -485,6 +547,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { label: "Mobile Number", value: "+91 98XXX XX412", icon: "phone_android", mono: true },
         { label: "Email Address", value: "rushikesh.pawar@example.in", icon: "mail" },
       ];
+
+      const handleDocImageUpload = (key) => (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        setDocImageError(null);
+        processDocImageFile(file, (err, dataUrl) => {
+          if (err || !dataUrl) {
+            setDocImageError("Could not upload that image. Please choose a valid photo.");
+            return;
+          }
+          if (saveDocImage(key, dataUrl)) {
+            setDocImages((prev) => ({ ...prev, [key]: dataUrl }));
+          } else {
+            setDocImageError("Storage is full. Please try a smaller image.");
+          }
+        });
+      };
+
+      const handleDocImageRemove = (key) => () => {
+        removeDocImage(key);
+        setDocImages((prev) => ({ ...prev, [key]: null }));
+      };
 
       return (
         <div className="min-h-screen w-full flex justify-center bg-surface-muted">
@@ -565,6 +650,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </div>
                   ))}
                 </article>
+              </section>
+
+              {/* Document Image Uploads (visible inside Issued documents) */}
+              <section className="px-page-margin pt-section">
+                <h3 className="font-headline text-title-md text-on-surface mb-gutter-sm" data-design-text-token="title-md">
+                  Document Images
+                </h3>
+                <p className="font-body text-body-sm text-on-surface-variant mb-gutter-sm" data-design-text-token="body-sm">
+                  Upload an image of your Aadhaar or PAN card — it appears when you open the document from Issued.
+                </p>
+                {docImageError && (
+                  <p className="font-body text-body-sm text-error mb-gutter-sm" data-design-text-token="body-sm">
+                    {docImageError}
+                  </p>
+                )}
+                <div className="rounded-lg bg-surface card-shadow border border-outline-subtle divide-y divide-outline-subtle overflow-hidden">
+                  {[
+                    { key: "aadhaar", label: "Aadhaar Card Image", icon: "badge" },
+                    { key: "pan", label: "PAN Card Image", icon: "credit_card" },
+                  ].map((item) => (
+                    <div key={item.key} className="px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+                      <div className="w-12 h-12 rounded-md bg-lavender-tint flex items-center justify-center shrink-0 overflow-hidden">
+                        {docImages[item.key] ? (
+                          <img src={docImages[item.key]} alt={item.label} className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">
+                            {item.icon}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                          {item.label}
+                        </p>
+                        <p className="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">
+                          {docImages[item.key] ? "Image uploaded" : "No image uploaded yet"}
+                        </p>
+                      </div>
+                      <label className="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-gutter-md py-1.5 font-label text-label-sm cursor-pointer hover:bg-primary-deep shrink-0">
+                        <span className="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+                        <span data-design-text-token="label-sm">{docImages[item.key] ? "Change" : "Upload"}</span>
+                        <input type="file" accept="image/*" onChange={handleDocImageUpload(item.key)} className="hidden" />
+                      </label>
+                      {docImages[item.key] && (
+                        <button
+                          type="button"
+                          onClick={handleDocImageRemove(item.key)}
+                          aria-label={`Remove ${item.label}`}
+                          className="w-9 h-9 rounded-full bg-surface-muted flex items-center justify-center text-on-surface-variant hover:text-error shrink-0"
+                        >
+                          <span className="material-symbols-outlined text-title-md">delete</span>
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </section>
 
               {/* Security & App Settings */}

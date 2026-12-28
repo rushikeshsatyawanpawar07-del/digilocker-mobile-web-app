@@ -717,6 +717,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       photoDataUrl: "",
     };
 
+    function loadDocImage(key) {
+      try {
+        return window.localStorage.getItem("dl_doc_img_" + key) || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function loadDlData() {
       try {
         const raw = window.localStorage.getItem(DL_STORAGE_KEY);
@@ -1260,8 +1268,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     /* =========================================================
        2c. Aadhaar, PAN, Vehicle RC, Drive, QR Scanner, Activity & Consent Views
        ========================================================= */
-    function OfficialDocShell({ title, subtitle, rows, qrSeed, onBack, badgeText = "Verified" }) {
+    function OfficialDocShell({ title, subtitle, rows, qrSeed, onBack, badgeText = "Verified", image = null }) {
       const [qrZoomed, setQrZoomed] = useState(false);
+      const [imageZoomed, setImageZoomed] = useState(false);
       const [toast, setToast] = useState(null);
 
       return (
@@ -1318,6 +1327,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </div>
                   ))}
                 </div>
+
+                {image && (
+                  <div className="mt-gutter-md">
+                    <p className="font-label text-label-sm text-on-surface-variant mb-1" data-design-text-token="label-sm">
+                      Document Image
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setImageZoomed(true)}
+                      className="w-full rounded-md border border-outline-subtle bg-surface-muted overflow-hidden"
+                    >
+                      <img src={image} alt={`${title} document`} className="w-full max-h-64 object-contain" />
+                      <span className="block py-1 font-label text-label-sm text-primary" data-design-text-token="label-sm">
+                        Tap to Zoom
+                      </span>
+                    </button>
+                  </div>
+                )}
 
                 <div className="border-t border-outline-subtle my-gutter-md" />
 
@@ -1386,6 +1413,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <button
                   type="button"
                   onClick={() => setQrZoomed(false)}
+                  className="rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-xs font-label text-label-lg"
+                >
+                  <span data-design-text-token="label-lg">Close</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {imageZoomed && image && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/80 px-gutter-xl"
+              onClick={() => setImageZoomed(false)}
+            >
+              <div
+                className="rounded-lg bg-surface p-gutter-md flex flex-col items-center gap-gutter-md shadow-xl max-w-full"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <img
+                  src={image}
+                  alt={`${title} document`}
+                  className="max-w-full max-h-[70vh] object-contain rounded"
+                />
+                <button
+                  type="button"
+                  onClick={() => setImageZoomed(false)}
                   className="rounded-full bg-primary text-on-primary px-gutter-xl py-gutter-xs font-label text-label-lg"
                 >
                   <span data-design-text-token="label-lg">Close</span>
@@ -1905,6 +1957,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 title="Aadhaar Card"
                 subtitle="Unique Identification Authority of India"
                 qrSeed="AADHAAR-4821-RUSHIKESH"
+                image={loadDocImage("aadhaar")}
                 onBack={() => setActiveSubView(null)}
                 rows={[
                   { label: "NAME", value: "Rushikesh Satyawan Pawar" },
@@ -1920,6 +1973,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 title="PAN Verification Record"
                 subtitle="Income Tax Department"
                 qrSeed="PAN-ABCDE1234F"
+                image={loadDocImage("pan")}
                 onBack={() => setActiveSubView(null)}
                 rows={[
                   { label: "PAN Number", value: "ABCDE1234F" },
