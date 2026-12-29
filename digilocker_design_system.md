@@ -18,15 +18,15 @@ The palette anchors on DigiLocker's deep purple (`primary`) for brand headers, s
 
 ```yaml
 colors:
-  primary: "#5F259F"
+  primary: "#4024CF"
   on-primary: "#FFFFFF"
-  primary-deep: "#470085"
+  primary-deep: "#2E17A6"
   on-primary-deep: "#FFFFFF"
-  primary-light: "#7841B9"
+  primary-light: "#5B49E0"
   on-primary-light: "#FFFFFF"
-  lavender-tint: "#F2ECFA"
+  lavender-tint: "#F0EEFC"
   on-lavender-tint: "#1E1A22"
-  lavender-track: "#9E77D0"
+  lavender-track: "#7E76E6"
   umang: "#C94400"
   on-umang: "#FFFFFF"
   surface: "#FFFFFF"

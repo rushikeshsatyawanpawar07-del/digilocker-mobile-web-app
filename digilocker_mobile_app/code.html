@@ -10,15 +10,15 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#5F259F',
+        'primary': '#4024CF',
         'on-primary': '#FFFFFF',
-        'primary-deep': '#470085',
+        'primary-deep': '#2E17A6',
         'on-primary-deep': '#FFFFFF',
-        'primary-light': '#7841B9',
+        'primary-light': '#5B49E0',
         'on-primary-light': '#FFFFFF',
-        'lavender-tint': '#F2ECFA',
+        'lavender-tint': '#F0EEFC',
         'on-lavender-tint': '#1E1A22',
-        'lavender-track': '#9E77D0',
+        'lavender-track': '#7E76E6',
         'umang': '#C94400',
         'on-umang': '#FFFFFF',
         'surface': '#FFFFFF',
@@ -116,14 +116,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       padding: 0;
       /* Match the splash gradient so the first paint blends seamlessly
          with the PWA launch screen and the splash loader */
-      background: linear-gradient(180deg, #7841B9 0%, #5F259F 52%, #470085 100%);
+      background: linear-gradient(180deg, #5B49E0 0%, #4024CF 52%, #2E17A6 100%);
       -webkit-tap-highlight-color: transparent;
     }
     .splash-gradient {
-      background: linear-gradient(180deg, #7841B9 0%, #5F259F 52%, #470085 100%);
+      background: linear-gradient(180deg, #5B49E0 0%, #4024CF 52%, #2E17A6 100%);
     }
     .header-gradient {
-      background: linear-gradient(180deg, #5F259F 0%, #4E188C 100%);
+      background: linear-gradient(180deg, #4024CF 0%, #3C20C6 100%);
     }
     .aadhaar-shadow {
       box-shadow: 0 4px 14px rgba(30, 26, 34, 0.08);
@@ -143,7 +143,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation: splashProgress 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
-  <meta name="theme-color" content="#5F259F">
+  <meta name="theme-color" content="#4024CF">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -192,7 +192,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function GovEmblem({ className = "w-7 h-7", color = "#FFFFFF", showMotto = false }) {
       let src = "../emblem-lions-white.png";
       if (showMotto) src = "../emblem.png";
-      else if (color === "#5F259F") src = "../emblem-lions-purple.png";
+      else if (color === "#4024CF") src = "../emblem-lions-purple.png";
       else if (color !== "#FFFFFF") src = "../emblem-lions.png";
       return (
         <img
@@ -210,7 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <svg viewBox="0 0 64 64" className="w-full h-full rounded-full" fill="none" aria-label="Rushikesh Satyawan Pawar">
             <rect width="64" height="64" fill="#E8DDF7" />
             <circle cx="32" cy="24" r="11" fill="#6B4C9A" />
-            <path d="M12 56C12 44.5 21 38 32 38C43 38 52 44.5 52 56" fill="#5F259F" />
+            <path d="M12 56C12 44.5 21 38 32 38C43 38 52 44.5 52 56" fill="#4024CF" />
             <circle cx="32" cy="24" r="9" fill="#D9A78B" />
             <path d="M23 22C23 16.5 27 13 32 13C37 13 41 16.5 41 22C41 19.5 38 17.5 32 17.5C26 17.5 23 19.5 23 22Z" fill="#2A1D2E" />
           </svg>
@@ -237,15 +237,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <circle cx="96" cy="24" r="10" fill="#D4BEF0" opacity="0.7" />
           <circle cx="24" cy="70" r="7" fill="#D4BEF0" opacity="0.7" />
           {/* Back layered card */}
-          <rect x="34" y="18" width="60" height="40" rx="6" transform="rotate(-8 34 18)" fill="#9E77D0" />
+          <rect x="34" y="18" width="60" height="40" rx="6" transform="rotate(-8 34 18)" fill="#7E76E6" />
           {/* Middle layered card */}
-          <rect x="32" y="24" width="64" height="42" rx="6" transform="rotate(-2 32 24)" fill="#7841B9" />
+          <rect x="32" y="24" width="64" height="42" rx="6" transform="rotate(-2 32 24)" fill="#5B49E0" />
           {/* Front digital credential card */}
-          <rect x="30" y="30" width="66" height="44" rx="7" fill="#5F259F" stroke="#FFFFFF" strokeWidth="1.5" />
+          <rect x="30" y="30" width="66" height="44" rx="7" fill="#4024CF" stroke="#FFFFFF" strokeWidth="1.5" />
           <circle cx="44" cy="46" r="6" fill="#EEDBFF" />
           <rect x="54" y="42" width="28" height="3.5" rx="1.75" fill="#FFFFFF" />
           <rect x="54" y="48.5" width="20" height="3" rx="1.5" fill="#DAB9FF" />
-          <rect x="38" y="60" width="48" height="4" rx="2" fill="#470085" />
+          <rect x="38" y="60" width="48" height="4" rx="2" fill="#2E17A6" />
           <circle cx="86" cy="39" r="3" fill="#4ADE80" />
         </svg>
       );
@@ -270,7 +270,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           {/* Person interacting with phone */}
           <circle cx="34" cy="40" r="7" fill="#F37021" />
           <circle cx="34" cy="40" r="5" fill="#D9A78B" />
-          <path d="M22 68C22 57 27 51 34 51C41 51 46 57 46 68V88H22V68Z" fill="#5F259F" />
+          <path d="M22 68C22 57 27 51 34 51C41 51 46 57 46 68V88H22V68Z" fill="#4024CF" />
           <path d="M40 56L58 48" stroke="#D9A78B" strokeWidth="4.5" strokeLinecap="round" />
           <rect x="25" y="74" width="7" height="18" rx="3" fill="#332F37" />
           <rect x="36" y="74" width="7" height="18" rx="3" fill="#332F37" />
@@ -308,7 +308,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </svg>
           );
         case "govt":
-          return <GovEmblem className="w-9 h-10" color="#5F259F" />;
+          return <GovEmblem className="w-9 h-10" color="#4024CF" />;
         case "nominee":
           return (
             <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
@@ -323,10 +323,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case "consent":
           return (
             <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
-              <rect x="9" y="6" width="22" height="30" rx="3" fill="#EDE9FE" stroke="#5F259F" strokeWidth="1.8" />
+              <rect x="9" y="6" width="22" height="30" rx="3" fill="#EDE9FE" stroke="#4024CF" strokeWidth="1.8" />
               <rect x="13" y="13" width="12" height="2.4" rx="1.2" fill="#7C3AED" />
               <rect x="13" y="18" width="9" height="2.4" rx="1.2" fill="#A78BFA" />
-              <path d="M29 21L37 24V30C37 34.5 33.5 37.5 29 39C24.5 37.5 21 34.5 21 30V24L29 21Z" fill="#5F259F" />
+              <path d="M29 21L37 24V30C37 34.5 33.5 37.5 29 39C24.5 37.5 21 34.5 21 30V24L29 21Z" fill="#4024CF" />
               <path d="M26 30L28 32L32.5 27.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           );
@@ -343,12 +343,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case "scan":
           return (
             <svg viewBox="0 0 44 44" className="w-10 h-10" fill="none" aria-hidden="true">
-              <path d="M8 14V10C8 8.9 8.9 8 10 8H14M30 8H34C35.1 8 36 8.9 36 10V14M36 30V34C36 35.1 35.1 36 34 36H30M14 36H10C8.9 36 8 35.1 8 34V30" stroke="#5F259F" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M8 14V10C8 8.9 8.9 8 10 8H14M30 8H34C35.1 8 36 8.9 36 10V14M36 30V34C36 35.1 35.1 36 34 36H30M14 36H10C8.9 36 8 35.1 8 34V30" stroke="#4024CF" strokeWidth="2.5" strokeLinecap="round" />
               <rect x="14" y="14" width="6" height="6" rx="1" fill="#1E1A22" />
               <rect x="24" y="14" width="6" height="6" rx="1" fill="#1E1A22" />
               <rect x="14" y="24" width="6" height="6" rx="1" fill="#1E1A22" />
-              <rect x="24" y="24" width="6" height="6" rx="1" fill="#5F259F" />
-              <line x1="11" y1="22" x2="33" y2="22" stroke="#5F259F" strokeWidth="2" />
+              <rect x="24" y="24" width="6" height="6" rx="1" fill="#4024CF" />
+              <line x1="11" y1="22" x2="33" y2="22" stroke="#4024CF" strokeWidth="2" />
             </svg>
           );
         case "umang":

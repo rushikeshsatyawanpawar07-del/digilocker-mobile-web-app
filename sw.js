@@ -1,5 +1,5 @@
 /* DigiLocker service worker — offline caching */
-const CACHE = "digilocker-v7";
+const CACHE = "digilocker-v8";
 
 const ASSETS = [
   "./",
