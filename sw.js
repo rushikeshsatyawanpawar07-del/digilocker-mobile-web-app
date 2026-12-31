@@ -1,5 +1,5 @@
 /* DigiLocker service worker — offline caching */
-const CACHE = "digilocker-v8";
+const CACHE = "digilocker-v9";
 
 const ASSETS = [
   "./",
@@ -22,6 +22,20 @@ const ASSETS = [
   "./digilocker_profile_settings/code.html",
 ];
 
+/* Launch assets (pages, manifest, icons) are always fetched fresh so the
+   phone never shows a stale purple launch screen / old app icon.
+   Everything else is cache-first with background refresh. */
+function isLaunchAsset(url) {
+  return (
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("manifest.json") ||
+    url.pathname.includes("/icons/") ||
+    url.pathname.endsWith("favicon.ico") ||
+    url.pathname.endsWith("apple-touch-icon.png")
+  );
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
@@ -38,6 +52,25 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (isLaunchAsset(url)) {
+    /* network-first: always current, cache fallback for offline */
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetched = fetch(event.request)
